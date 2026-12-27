@@ -9,6 +9,18 @@ Lingofisy is operated from Berlin, Germany by Rasul Mammadov. The app is in
 development; the website currently announces it ahead of the App Store and
 Google Play listings.
 
+## Team
+
+- **Fizza Hagverdizade** — Co-Founder and Head of Education. Speaks five
+  languages. Owns the curriculum across the eight Daily courses, the placement
+  test, native-language explanations at A1 and A2, and speaking practice and
+  feedback. The goal she works to: a private tutor is the best way to learn a
+  language and hardly anyone can afford one, so Lingofisy aims to make that
+  tutor affordable to everyone.
+- **Rasul Mammadov** — Co-Founder. Speaks six languages. Looks after product,
+  engineering, the AI speaking coach, infrastructure, privacy, and the
+  Creator Program.
+
 ## What Lingofisy does
 
 - **Placement first.** A short placement experience sets the starting level
@@ -52,6 +64,7 @@ date has been announced. There is no giveaway, promotion or prize draw running.
 ## Key pages
 
 - [Homepage](https://lingofisy.com/): what the app does, screens, learning paths.
+- [Team](https://lingofisy.com/team/): the founders and who does what.
 - [Terms of Use](https://lingofisy.com/legal/terms.html): subscriptions, AI
   features, free-plan access, cancellation and refunds.
 - [Privacy Policy](https://lingofisy.com/legal/privacy.html): GDPR disclosures,
