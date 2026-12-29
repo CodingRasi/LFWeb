@@ -2,6 +2,16 @@ name: Deploy Lingofisy website
 on:
   push:
     branches: [main]
+  # Lingofisy Tech publishes on Wednesday and Saturday. Articles are written,
+  # reviewed and committed ahead of time with a future date in their front
+  # matter, and tools/build_tech.py keeps them out of the build until that date
+  # arrives. These two runs are what make a due article appear without anyone
+  # having to push on the day. 07:00 UTC, so 08:00 in Berlin in winter.
+  # Note: GitHub disables scheduled workflows after 60 days without repository
+  # activity, and re-enables them on the next push.
+  schedule:
+    - cron: '0 7 * * 3'
+    - cron: '0 7 * * 6'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,13 +29,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # The repository holds a little more than the site: README is documentation
-      # and .gitignore is housekeeping, so neither is published.
+      # Lingofisy Tech is the one part of the site that is generated. The
+      # articles live in content/tech as Markdown and this renders them into
+      # tech/, along with the index, the RSS feed and the sitemap entries.
+      # Standard library only, so there is nothing to install first.
+      - name: Build Lingofisy Tech
+        run: python3 tools/build_tech.py
+      # The repository holds a little more than the site: README is documentation,
+      # .gitignore is housekeeping, and content/ and tools/ are the inputs to the
+      # step above rather than pages anyone should be able to fetch.
       - name: Stage the site only
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
-                --exclude 'README.md' --exclude '.gitignore' ./ _site/
+                --exclude 'README.md' --exclude '.gitignore' \
+                --exclude 'content' --exclude 'tools' ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

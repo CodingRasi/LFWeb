@@ -6,3 +6,7 @@ supabase/.env.*
 supabase/.temp/
 supabase/.branches/
 .DS_Store
+
+# Lingofisy Tech is generated from content/tech/*.md by tools/build_tech.py.
+# The Markdown is the source of truth; the HTML is built in CI on every deploy.
+/tech/

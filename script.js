@@ -115,10 +115,29 @@ document.addEventListener('click', e => {
   target.focus({ preventScroll: true });
 });
 
+/* The header carries the same three stage shortcuts on every page, but a seek
+   is a position *inside* the homepage's pinned stage, so off the homepage there
+   is nothing to seek through. Those links come here instead, carrying the seek
+   as ?seek=0.75&slot=2, and land on the stage once this page owns one. Without
+   JavaScript the #story fragment on the same link still gets you to the stage. */
+const params = new URLSearchParams(location.search);
+const wantSeek = params.get('seek');
+
+if (wantSeek !== null && story) {
+  addEventListener('load', () => {
+    setTimeout(() => {
+      seekTo(Number(wantSeek) || 0, Number(params.get('slot')) || 0);
+      /* Drop the query string once it has been spent: it is a navigation
+         instruction, not part of the address of this page. */
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+    }, 90);
+  });
+}
+
 /* A hash in the URL is resolved before the stage's images have sized the page,
    so the landing position drifts (/#get was landing in the FAQ). Re-apply it
-   once everything has settled. */
-if (location.hash.length > 1) {
+   once everything has settled. A seek supersedes it, so the two never race. */
+if (location.hash.length > 1 && wantSeek === null) {
   addEventListener('load', () => {
     let t = null;
     try { t = document.querySelector(location.hash); } catch { /* not a selector */ }

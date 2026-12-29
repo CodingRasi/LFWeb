@@ -54,6 +54,15 @@ Each Daily course focuses on everyday language learning.
 Learners who want practical language skills for everyday life, travel and
 conversation in one of the eight launch languages.
 
+## Lingofisy Tech
+
+Lingofisy Tech is the engineering and learning-design blog at
+https://lingofisy.com/tech/. Articles are written by the two founders and each
+one carries a named byline. Topics so far: how the homepage scroll animation
+works without intercepting scroll events, how third-party form embeds are kept
+from loading until a visitor asks for them, and how lesson length is budgeted.
+An RSS feed is available at https://lingofisy.com/tech/feed.xml.
+
 ## Waitlist
 
 The app has not launched. The hero button on the website opens a waitlist form hosted
@@ -65,6 +74,8 @@ date has been announced. There is no giveaway, promotion or prize draw running.
 
 - [Homepage](https://lingofisy.com/): what the app does, screens, learning paths.
 - [Team](https://lingofisy.com/team/): the founders and who does what.
+- [Lingofisy Tech](https://lingofisy.com/tech/): engineering and learning-design
+  articles written by the founders. RSS at /tech/feed.xml.
 - [Terms of Use](https://lingofisy.com/legal/terms.html): subscriptions, AI
   features, free-plan access, cancellation and refunds.
 - [Privacy Policy](https://lingofisy.com/legal/privacy.html): GDPR disclosures,

@@ -5,6 +5,10 @@ Static frontend for [lingofisy.com](https://lingofisy.com), published to GitHub 
 ```
 index.html, styles.css, script.js   the site
 affiliate/                          Creator Program page and its application form
+team/                               the founders
+content/tech/*.md                   Lingofisy Tech articles (the source)
+tools/build_tech.py                 renders them into tech/
+tech/                               generated, gitignored, built in CI
 legal/                              imprint, terms, privacy
 404.html, robots.txt, sitemap.xml, llms.txt
 ```
@@ -16,10 +20,60 @@ site holds no secret and stores nothing itself.
 ## Local preview
 
 ```bash
+python3 tools/build_tech.py     # only needed if /tech/ changed
 python3 -m http.server 4173
 ```
 
 Open http://localhost:4173.
+
+## Lingofisy Tech
+
+Everything else here is hand-written HTML, deliberately. The blog is the exception,
+because the index, the RSS feed and the sitemap all have to stay in step with every
+article and doing that by hand goes stale within a month.
+
+Write an article as a Markdown file in `content/tech/`. The file name becomes the URL,
+so `content/tech/why-we-did-x.md` publishes at `/tech/why-we-did-x/`.
+
+```markdown
+---
+title: Why we did the thing
+description: One sentence. It is the meta description and the card text.
+author: rasul          # or fizza, see AUTHORS in tools/build_tech.py
+date: 2026-12-28       # YYYY-MM-DD, newest sorts first and leads the index
+tag: Engineering       # the pill on the card
+---
+
+## A heading
+
+A paragraph.
+```
+
+**The date is the publishing calendar.** An article dated in the future is
+committed but held out of the build until its day arrives, so you can write and
+review a month ahead. The deploy workflow runs on a cron at 07:00 UTC every
+Wednesday and Saturday to pick up whatever has come due — Fizza publishes
+Wednesday, Rasul publishes Saturday. `python3 tools/build_tech.py --drafts`
+previews scheduled articles locally without publishing them.
+
+A `.md` file with no front matter is treated as a note and skipped, which is how
+`STYLE.md` sits beside the articles. **Read it before writing one.** It is the
+voice guide, and it lists what gets an article killed.
+
+Then run `python3 tools/build_tech.py`. It renders each article, rebuilds
+`tech/index.html` and `tech/feed.xml`, and rewrites the block between the
+`<!-- tech:start -->` and `<!-- tech:end -->` markers in `sitemap.xml`. The deploy
+workflow runs the same command, so pushing the Markdown is enough — the generated
+HTML is gitignored on purpose and never committed.
+
+The supported Markdown subset is listed at the top of the script: headings, lists,
+links, bold, italic, inline code, fenced code blocks, blockquotes, images and rules.
+There are no tables and no nested lists. Adding an author means adding an entry to
+`AUTHORS` with a portrait in `assets/team/`.
+
+Bylines are not decorative: under section 13 UrhG an author keeps the right to be
+named, and `legal/imprint.html` carries the responsible person for editorial content
+required by section 18(2) MStV. Both need to stay accurate.
 
 ## Forms
 
