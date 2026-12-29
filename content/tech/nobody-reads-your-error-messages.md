@@ -1,83 +1,71 @@
 ---
 title: Nobody reads your error messages, including you
-description: Something went wrong. Please try again. That sentence has probably shipped in more products than any other string in software, and it is a small act of contempt.
+description: Something went wrong. Please try again. That sentence has shipped in more products than almost any other string in software, and most of the time it is hiding something the user genuinely needed to know.
 author: rasul
 date: 2026-12-19
 tag: Engineering
 ---
 
-You are trying to pay for something. You have entered your card, checked the number twice, and pressed the button.
+Last winter I tried to pay for a train ticket on my phone, standing on the platform at Berlin Hauptbahnhof with about four minutes before departure, and the app gave me a grey box that said *Something went wrong. Please try again.*
 
-A grey box appears.
+So I tried again. Same box.
 
-> Something went wrong. Please try again.
+I switched to the browser version, re-entered the card, pressed pay, and got the same six words in a slightly different font.
 
-So you try again. The same box appears. You try a different browser. The same box.
+Here's what I actually needed to know in that moment, and none of it was on the screen: had the first attempt charged me? Because if it had, pressing the button twice more had just bought me three tickets to Hamburg. Was the problem my card, their payment provider, or the fact that German train station wifi is what it is? Should I wait ten seconds or give up and buy from the machine?
 
-What are you supposed to do now? Was it your card? Their server? The expiry date? Did the payment go through and only the confirmation fail, which means pressing the button again might charge you twice?
+The box didn't know. Or it knew and wasn't saying.
 
-The box does not know, or it knows and will not say.
+## The most shipped string in software
 
-## The most shipped sentence in software
+I'd bet "something went wrong" has appeared in more products than any other sentence ever written in English. Banking apps, airline checkouts, hospital portals, tax websites, the thing your council uses for parking permits.
 
-I would guess "something went wrong" has appeared in more products than any other string ever written. It is in banking apps, airline checkouts, hospital portals and government forms.
+It survives because it's safe. It can't be factually wrong, it can't leak anything, and it sails through code review in about half a second because there is nothing in it to argue with.
 
-It survives because it is safe. It cannot be wrong, it cannot leak anything, and it passes review in half a second because nobody argues with it.
+It's also a small act of contempt, if you look at it honestly for a moment. What it says is: an error happened, we recorded it somewhere you'll never see, and we've decided you don't need to know which one. You're holding a problem with no handle on it.
 
-It is also, if you look at it honestly, a small act of contempt. It says: *an error occurred, we logged it somewhere you cannot see, and we are not going to tell you which one.* The user is left holding a problem with no handle on it.
+## What is the message actually for?
 
-## What an error message is actually for
+Not to describe the failure. To tell somebody what to do next.
 
-Not to describe the failure. To tell someone what to do next.
+That one reframe kills most bad error messages on contact, because now you can test any string against a single question: after reading this, does the person know what to try?
 
-That reframing kills most bad error messages on contact, because you can test any message against one question: **after reading this, does the person know what to try?**
+"Something went wrong" fails. "Error 500" fails. "Invalid input" fails especially badly on a form with eleven fields, because it has managed to tell you that you made a mistake while actively withholding which one, which is somehow worse than saying nothing.
 
-"Something went wrong" fails. So does "Error 500". So does "Invalid input", which is particularly cruel on a form with eleven fields.
+A message that earns its place usually carries three things, though not always in the same proportions and not always all three. It says what happened in terms the person can act on: "we couldn't reach your bank" rather than "upstream timeout". It says whose problem this is, which is the part almost everyone omits and the part that stops somebody checking their card details for ten minutes over a fault that was never theirs. And it says what to do, even when the honest answer is *nothing, this is broken, we know, come back in an hour*.
 
-Three things earn their place:
+## The question nobody answers
 
-**What happened, in the user's terms.** Not the exception. The consequence. "We could not reach your bank" rather than "Upstream timeout".
+Back to the platform.
 
-**Whether it is their problem or yours.** This matters more than anything else and is almost always omitted. If it is your fault, say so plainly, because the alternative is somebody checking their card details for ten minutes.
+The single most important fact in that entire interaction was whether my card had been charged, and it was not in the message, and it almost never is in anybody's message.
 
-**What to do.** Try again, wait, use a different card, contact us. If the answer is genuinely "nothing, this is broken and we know", that is still better than silence.
+An error tells you an operation failed. It says nothing about what state you are now in, which is the only thing you actually need in order to decide what to do next, and those two things feel like the same thing when you're writing the code, because from inside the function the operation failing *is* the state, but from outside it absolutely is not.
 
-## The state question nobody answers
-
-Back to the payment box. The thing I actually needed to know was whether the charge went through.
-
-That is the single most important fact in the entire interaction, and it was not in the message. It usually is not. An error tells you an operation failed and says nothing about what state you are now in, which is the only thing you need in order to decide what to do.
-
-A message that says "your card was not charged" is worth more than three paragraphs of explanation, because it tells you that pressing the button again is safe. Without it, the user has to guess, and the guess has money attached.
+"Your card has not been charged." Seven words. Worth more than three paragraphs of explanation, because it tells me pressing the button again is safe.
 
 Whenever you write an error, ask what changed before it failed. If anything did, say so.
 
 ## Why this keeps happening
 
-Not laziness. Three real pressures.
+Three reasons, and none of them is laziness.
 
-**Security.** You genuinely cannot say "that password is wrong but the email exists", so people over-correct into vagueness everywhere, including places with nothing to protect.
+Security is the real one. You genuinely cannot say "that password is wrong but the email exists", so teams learn vagueness as a discipline and then apply it everywhere, including the eleven-field form where there's nothing whatsoever to protect.
 
-**The error is written by the wrong person at the wrong time.** It is written by whoever is implementing the failure path, at the end of the day, when the feature already works. It is the last thing built and the first thing cut.
+The second is timing. Error strings get written by whoever is implementing the failure path, at the end of the day, after the feature already works and everybody has mentally moved on. It's the last thing built and the first thing cut.
 
-**Nobody sees it.** The happy path gets used in every demo. The error path is seen by users at their most frustrated and by almost nobody internally. Nothing in a normal process surfaces it.
+Third, nobody internally ever sees them. The happy path gets exercised in every demo, every standup, every screenshot in the pitch deck. The error path gets seen by users at their most frustrated and by roughly nobody else, so there is no natural moment where someone looks at the string and winces.
 
-I would add a fourth, which is that error messages are embarrassing. A clear one is an admission that your software failed, in your own words, in a sentence somebody can screenshot. Vagueness protects the author's feelings more than the user's data.
+I'd add a fourth that I've never seen written down. Clear error messages are embarrassing. A good one is an admission that your software failed, in your own words, in a sentence somebody can screenshot and post. Vagueness protects the author's feelings considerably more than it protects the user's data.
 
-## A test worth running
+## Try this
 
-Take your product's five most common errors out of the code and read them as a list, with no context.
+Pull your five most common errors out of the code and read them as a list, stripped of context.
 
-Most of them will be unreadable. Some will be exception text that escaped into the interface. At least one will be a string somebody wrote as a placeholder in an afternoon and never revisited, which is now the sentence a user sees on the worst day they have with your product.
+Most will be unreadable. One or two will be exception text that escaped into the interface. And at least one will be a placeholder somebody typed in an afternoon eighteen months ago, never revisited, now the sentence a user reads on the worst day they've ever had with your product.
 
-Then rewrite them with the question in mind: after reading this, does the person know what to try?
+The ones worth real effort are the failures that cost somebody money, time, or work. A broken avatar upload can say "that didn't work" and nobody is harmed. A failed payment, a lost draft, a form that silently discarded eleven fields of typing: those deserve a sentence written carefully by somebody who thought about how the person on the other end is feeling.
 
-## The one that is always worth the work
+You write it once. It gets read by people at the lowest point in their relationship with the thing you made.
 
-The failure that costs the user money, time, or data.
-
-A broken avatar upload can say "that did not work" and nobody is harmed. A failed payment, a lost draft, a form that discarded eleven fields of typing — those deserve a real sentence, written carefully, by somebody who thought about what the person is feeling at that moment.
-
-You will write it once and it will be read by people at the worst point in their relationship with your product. That is a high-leverage sentence and it almost never gets the attention it deserves.
-
-"Something went wrong" is what you ship when nobody has decided whose job it is to care.
+"Something went wrong" is what ships when nobody has decided whose job it is to care about that moment.

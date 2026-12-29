@@ -1,81 +1,81 @@
 ---
 title: Children are not better at learning languages than you are
-description: You have heard it so often that you stopped questioning it, and it is the single most common reason adults decide not to start. The research says something much less flattering to children.
+description: You have heard this so many times you stopped questioning it, and it is the single most common reason adults tell me they never started. The arithmetic says something much less flattering to the children.
 author: fizza
 date: 2026-12-23
 tag: Learning design
 ---
 
-Somebody at a dinner table is explaining why they never learned Italian.
+I was at a dinner in Berlin a while ago, and somebody was explaining why he'd given up on Italian.
 
-"I left it too late. Children just absorb languages. My niece moved to Spain at six and she was fluent in a year. I would need ten."
+"I left it too late. Kids just absorb it. My niece moved to Spain when she was six and she was fluent inside a year. I'd need ten."
 
-Everyone nods, because everyone has heard this, and because the niece really is fluent.
+Everyone around the table nodded, the way people do, because they've all heard it and because the niece really is fluent.
 
-I have had this conversation perhaps two hundred times. It is the most common reason adults give me for not starting, and almost every part of it is wrong.
+I've had some version of that conversation a few hundred times by now. It's the most common reason adults give me for not starting, and almost every part of it falls apart if you push on it for thirty seconds.
 
-## What actually happened to the niece
+## Do the arithmetic on the niece
 
-She moved to Spain at six. Then she went to school there.
+She moved to Spain at six, and then she went to school there.
 
-Count the hours. Six or seven hours a day of Spanish, five days a week, with other children, in a setting where not understanding has immediate social consequences. Add playground time. Add television. Call it thirty-five hours a week of unavoidable, high-stakes immersion.
+So: six or seven hours a day of Spanish, five days a week, surrounded by other children, in an environment where not understanding what's happening has immediate and painful social consequences. Add the playground. Add whatever she watched in the evenings. Call it thirty-five hours a week of unavoidable, high-stakes, zero-exit-option immersion.
 
-Over a year that is roughly eighteen hundred hours.
+Over a year that's somewhere around eighteen hundred hours.
 
-Now count your hours. Twenty minutes on an app, three evenings a week, if the week goes well. Fifty hours a year, and that is a generous estimate for most adults.
+Now count yours. Twenty minutes on an app, three evenings a week, assuming the week goes well, which it won't every week. That's fifty hours a year, and I'm being generous.
 
-She had thirty-six times your exposure, under conditions you would never accept. She also had no choice, no dignity to protect, and no job to do in the evenings.
+She had roughly thirty-six times your exposure under conditions you would never voluntarily accept, with no job, no dignity to protect, and no choice in the matter whatsoever.
 
-And "fluent"? She was fluent the way a seven-year-old is fluent. She could manage a playground, a classroom and a shop. Her vocabulary was that of a child, because she was one. If you reached a seven-year-old's Spanish in a year, you would be disappointed, and you would also be doing extraordinarily well.
+And "fluent"? She was fluent the way a seven-year-old is fluent. She could handle a playground, a classroom, a shop, and a conversation about what was for dinner. Her vocabulary was a child's vocabulary, because she was a child. If you reached a seven-year-old's Spanish in twelve months you'd be quietly disappointed in yourself, and you would also be doing something remarkable.
 
-## So what are adults actually better at?
+## What adults are actually better at
 
-This is the part that surprises people.
+Here's the part that surprises people at dinner.
 
-Compare adults and children given the *same* amount of exposure, and in the early stages adults learn faster. Not slightly. Measurably. Adults have better working memory, existing literacy, a first language to map onto, the ability to look up a rule, and the capacity to study deliberately rather than waiting to absorb.
+Give adults and children the same amount of exposure and, in the early and intermediate stages, the adults learn faster. Not marginally. Measurably. You've got better working memory, you're already literate, you have a first language to map structures onto, you can look up a rule when you're stuck, and you can study something deliberately instead of waiting around to absorb it.
 
-What you have that a six-year-old does not is the ability to be told something and use it that afternoon. Tell a child the past tense is formed a certain way and nothing happens. Tell an adult and they can apply it immediately.
+The biggest advantage is one nobody ever mentions: you can be told a thing and use it the same afternoon. Explain to a six-year-old how the past tense works and nothing happens, because that's not how children acquire grammar. Explain it to an adult and they can apply it before dinner.
 
-The research on this is more consistent than the folk wisdom suggests. Where children reliably win is accent, and the advantage is narrower than people think even there.
+Where children reliably win is accent, and even there the gap is narrower than the folklore suggests.
 
-## Why the myth survives
+## So why does the myth survive?
 
-Because of what each group does in public.
+Because of what each group is willing to do in public.
 
-A child speaking badly is charming. Nobody corrects a six-year-old's word order, and the child does not notice if they do. They produce enormous volumes of wrong language in front of other people, which is precisely the behaviour that drives learning, and they pay no social cost for it at all.
+A child speaking badly is charming. Nobody corrects a six-year-old's word order, and if they did the child wouldn't particularly care. They produce enormous volumes of wrong, ungainly, half-formed language in front of other people, which is precisely the behaviour that drives acquisition, and they pay no social cost for any of it.
 
-An adult speaking badly feels like a professional embarrassment. You have a sense of yourself as a competent person, and the version of you that speaks Italian is a stumbling, halting character you do not recognise and would rather other people did not meet.
+An adult speaking badly feels like a professional humiliation. You have a settled sense of yourself as a competent person who finishes sentences, and the version of you that speaks Italian is a halting, apologetic character you don't recognise and would really rather your colleagues never met.
 
-So you stay quiet. You read instead of speaking. You wait until you are better before you try, which is a plan with no first step.
+So you go quiet. You read instead of speaking, because reading is private and nobody watches you do it badly. You decide you'll start speaking once you're a bit better, which is a plan with no first step in it.
 
-The child's advantage is not neurological. It is that they are willing to be bad at something in front of other people, and you are not.
+The child's advantage isn't neurological. It's that she doesn't mind looking stupid and you do.
 
-## The accent question
+## About the accent
 
-Here is where I will concede something, because the evidence is real.
+I'll concede this one, because the evidence is real.
 
-Accent is genuinely harder after childhood. Something about how the sound system of your first language settles makes certain distinctions difficult to produce later, and the earlier you start the more native you are likely to sound.
+Accent is genuinely harder after childhood. Something about the way your first language's sound system settles makes certain distinctions difficult to produce later, and the earlier you start the more native you're likely to end up sounding.
 
-But look at what that costs you. An accent is not a comprehension failure. Nobody is going to misunderstand your Italian because you sound foreign. They are going to misunderstand it because you used the wrong word or stopped halfway through the sentence.
+But look at what it actually costs you. An accent is not a comprehension failure. Nobody in Rome is going to misunderstand your Italian because you sound foreign; they're going to misunderstand it because you reached for the wrong word, or because you stopped in the middle and went quiet.
 
-I would also say, carefully, that accent is the thing adults worry about most and the thing listeners care about least. The people you will speak Italian with have heard foreign accents before. What they want is for you to finish the sentence.
+And I'd say this carefully, because people don't like hearing it: accent is the thing adult learners worry about most and the thing listeners care about least. The people you'll speak Italian with have heard foreign accents their whole lives. What they want is for you to finish the sentence.
 
-## What this changes about how you should start
+## What changes if you believe me
 
-If the problem is exposure and willingness rather than age, then the plan is different.
+If the problem is exposure and willingness rather than age, the plan looks different.
 
-**Stop waiting until you are good enough to speak.** There is no threshold. The speaking *is* the thing that gets you there, and every month you spend reading instead is a month of not practising the hard skill.
+Stop waiting until you're good enough to speak, because there's no threshold and there never was. The speaking is what gets you there. Every month spent reading instead is a month of not practising the hard thing.
 
-**Accept being bad in front of someone.** This is the real adult disadvantage and the only one you have any control over. If you cannot face a person yet, face something that is not a person. Practice volume is what matters, and embarrassment is what limits it.
+Accept being bad in front of someone. This is the only real adult disadvantage you have any control over at all. If you can't face a person yet, face something that isn't a person: the point is volume, and embarrassment is the thing that caps volume.
 
-**Count your hours honestly.** Then stop comparing yourself to the niece. If you want her results you need her exposure, and if you only have fifty hours a year then judge yourself against fifty hours.
+Count your hours honestly and then stop comparing yourself to the niece. If you want her results you need her exposure. If you've got fifty hours a year, judge yourself against fifty hours.
 
-**Use the thing she did not have.** You can be told a rule and use it. That is an enormous advantage and most adults waste it by studying rules instead of using them.
+And use the thing she didn't have. You can be told a rule and apply it immediately. Most adults waste that advantage by studying rules instead of using them.
 
-## The sentence I would like to delete
+## The sentence I'd like to retire
 
-"I am too old to learn a language."
+"I'm too old to learn a language."
 
-What it usually means is "I do not want to be bad at something in public at my age", which is a completely reasonable feeling and an entirely different problem. It is also a solvable one, where being forty-three is not.
+What it usually means is "I don't want to be bad at something in public at my age", which is an entirely reasonable feeling and a completely different problem. It is also, unlike being forty-three, a solvable one.
 
-The six-year-old is not better at this than you. She just does not mind looking stupid, and she has thirty-five hours a week.
+The six-year-old isn't better at this than you. She just doesn't mind looking stupid, and she's got thirty-five hours a week.

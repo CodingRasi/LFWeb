@@ -30,7 +30,7 @@ Not transactions, which I want. Offers. Articles. A reminder to check my spendin
 
 A bank account is a utility. I want to look at it when I have a reason to, and the rest of the time I want it to be quiet and work. The correct user behaviour for that app is to open it occasionally. Somebody at that bank has a target that says otherwise.
 
-So I now ignore the badge entirely, including on the two or three occasions a year when it means something. The engagement work did not make me engaged. It made me blind to their one real channel.
+So I now ignore that badge completely, including on the two or three occasions a year when it's genuinely trying to tell me something I'd want to know, which means the engagement work didn't make me engaged, it burned their one reliable channel to me in exchange for a metric that went up for a quarter.
 
 That is the outcome I would expect from this pattern in general. Attention is finite, and a product that demands more than it is worth does not get it. It gets filtered out.
 
@@ -40,7 +40,7 @@ I have a test, and I apply it to us as strictly as I can.
 
 **Does the gap between sessions make the product worse at its job?**
 
-For a language course, yes, and demonstrably. Memory decays on a curve. The spacing between encounters determines what survives. A learner who studies on five ordinary days genuinely retains more than one who does the same total minutes on Sunday. The daily pattern is not a growth tactic here, it is how the subject works.
+For a language course the answer is yes, and demonstrably so: memory decays on a curve, the spacing between encounters is what determines how much survives, and a learner who studies across five ordinary days genuinely retains more than one doing the identical total minutes in a single Sunday session. The daily pattern isn't a growth tactic here. It's how the subject works.
 
 For a bank, no. My balance does not decay because I did not look at it. The gap costs nothing.
 
@@ -52,7 +52,7 @@ If the honest answer is no, then every mechanic built to produce daily opens is 
 
 Passing my own test does not make me safe, and I want to be specific about why.
 
-The tools are identical. A streak, a notification, a badge — we have the same instruments available as the shopping app, and they produce the same behaviour. The only thing separating a legitimate daily habit from an extracted one is whether the session the user was pushed into was worth their time.
+The tools are identical. A streak, a notification, a badge, we have the same instruments available as the shopping app, and they produce the same behaviour. The only thing separating a legitimate daily habit from an extracted one is whether the session the user was pushed into was worth their time.
 
 That is not a property of the mechanic. It is a property of what is behind it, and it has to be true every single day, not on average.
 

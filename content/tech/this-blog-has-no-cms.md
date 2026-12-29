@@ -6,7 +6,7 @@ date: 2027-01-09
 tag: Engineering
 ---
 
-Every time somebody decides to add a blog to a product site, the same conversation happens. WordPress is too heavy. Ghost costs money every month. Contentful means a vendor. Astro or Next is probably right, so you install four hundred megabytes of dependencies, and three weeks later you are debugging a build error in a package you did not know you had.
+Every time somebody decides to add a blog to a product site, the same conversation happens in the same order. WordPress is too heavy. Ghost costs money every month. Contentful means another vendor. Astro or Next is probably the sensible answer, so you install four hundred megabytes of dependencies on a Tuesday, and three weeks later you're reading a stack trace from a package you've never heard of that something you do use depends on.
 
 We needed somewhere to publish two articles a week. I want to show you what we actually built, because the answer turned out to be much smaller than I expected, and the reasoning transfers.
 
@@ -14,7 +14,7 @@ We needed somewhere to publish two articles a week. I want to show you what we a
 
 Everything on `lingofisy.com` is hand-written HTML. One stylesheet, one script, no build step at all. You can open the repository, read `index.html`, and that is precisely what the browser receives. GitHub Pages serves it from a workflow that copies files with `rsync`.
 
-I like this more than I expected to. There is no moment where what I wrote and what ships are different artefacts. When something looks wrong, the thing I inspect in the browser is the thing I edit.
+I like this considerably more than I expected to when we started. There's no point anywhere in the process where the thing I wrote and the thing that ships are different artefacts, which means that when something looks wrong in the browser, the element I'm inspecting in devtools is literally the element I go and edit.
 
 So the question was not "which blog framework". It was "what is the smallest change to this that survives a hundred articles".
 
@@ -22,14 +22,9 @@ So the question was not "which blog framework". It was "what is the smallest cha
 
 Not where people usually say.
 
-Writing an article as HTML is mildly annoying and completely survivable. I could do it for a year. The thing that does not survive is everything *around* the article:
+Writing an article as HTML is mildly annoying and entirely survivable. I could do that for a year without complaining.
 
-- the index page listing every post, newest first
-- the RSS feed
-- the sitemap entries
-- the reading time, the byline, the related links at the bottom
-
-Each of those has to be updated every time you publish. Each one is a small manual step that is easy to skip, and the failure mode is silent. Nobody notices a missing sitemap entry. You simply get less traffic than you should, forever.
+What doesn't survive is everything *around* the article: the index listing every post newest-first, the RSS feed, the sitemap entries, the reading time, the byline, the related links at the bottom. Every one of those has to be updated by hand on every publish, every one is a small step that's easy to skip when you're in a hurry, and the failure mode is completely silent, nobody has ever noticed a missing sitemap entry, you just quietly get less traffic than you should have, forever.
 
 That is the entire justification for a build step. Not the article. The bookkeeping around the article.
 
@@ -41,7 +36,7 @@ tools/build_tech.py    the generator, standard library only
 tech/                  output, gitignored, built in CI
 ```
 
-The script reads Markdown files with front matter, renders them, and writes the article pages, the index, the feed and the sitemap block. It has no dependencies. Not "few dependencies". None. It imports `html`, `re`, `sys`, `datetime` and `pathlib`.
+The script reads Markdown files with front matter, renders them, and writes out the article pages along with the index, the feed and the sitemap block. It has no dependencies. Not "few dependencies". None at all: the entire import list is `html`, `re`, `sys`, `datetime` and `pathlib`, every one of which has shipped with Python since before I started using it.
 
 That was a deliberate choice and the one I was least sure about, because it meant writing a small Markdown renderer instead of installing one. Here is the inline formatter, which is the fiddliest part:
 
@@ -62,7 +57,7 @@ def inline(text: str) -> str:
 
 Code spans are lifted out and replaced with placeholders before anything else runs, so an asterisk inside backticks is never read as italics. That bug is the reason naive Markdown renderers mangle code, and it costs four lines to avoid.
 
-The supported subset is headings, paragraphs, bold, italic, inline code, links, images, fenced code blocks, lists, blockquotes and rules. No tables. No nested lists. I wrote down what it does not do, in the script, so that future me does not discover it by surprise.
+The supported subset covers headings, paragraphs, bold and italic, inline code, links, images, fenced code blocks, lists, blockquotes and rules. No tables. No nested lists. I wrote the limitations down in the script itself rather than in a wiki nobody opens, specifically so that future me discovers them by reading rather than by debugging.
 
 ## "Just install a Markdown library"
 
@@ -70,7 +65,7 @@ I thought about it for a while, so here is the honest comparison rather than a s
 
 A real Markdown library is better than mine at Markdown. It handles edge cases I have not thought of, it is tested by thousands of people, and it would have saved me an evening.
 
-What it costs is a package manager in the deploy path. Our workflow currently runs `python3 tools/build_tech.py` and that is the entire build. Adding one dependency means adding `pip install`, which means pinning a version, which means something to update, which means the day the blog fails to deploy is a day about packaging rather than a day about writing.
+What it costs is a package manager in the deploy path. Our workflow currently runs `python3 tools/build_tech.py` and that is the entire build step. Adding a single dependency means adding `pip install`, which means pinning a version, which means having something to keep updated, which means that the day this blog eventually fails to deploy will be a day spent on packaging rather than a day spent writing.
 
 For a project with a team and a real content pipeline, take the library. For two people publishing twice a week from a repository that has survived two years with zero dependencies, the trade goes the other way. The thing I am optimising is not rendering quality. It is the number of ways this can break while I am busy with the actual product.
 
@@ -84,7 +79,7 @@ today = datetime.now(timezone.utc).date()
 posts = everything if drafts else [p for p in everything if p["date"].date() <= today]
 ```
 
-An article dated in the future is written, reviewed, committed and pushed, and simply does not appear. Then the deploy workflow runs on a cron twice a week:
+An article dated in the future gets written, reviewed, committed and pushed to the public repository like anything else, and then simply doesn't appear on the site until its day arrives. Then the deploy workflow runs on a cron twice a week:
 
 ```yaml
 schedule:

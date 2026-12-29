@@ -20,7 +20,7 @@ Almost certainly not. Did the streak do its job? Completely. And somewhere in th
 
 A streak is not really a reward. If it were, it would get weaker over time, because rewards do.
 
-It works because of what you lose. At day 184 the counter is not a prize for tomorrow, it is an asset you are holding, and skipping a day destroys it. People will do considerably more to avoid losing something they have than to gain something equivalent they do not. That is one of the most reliable findings in behavioural economics, and a streak is a very efficient machine built on top of it.
+It works because of what you stand to lose. By day 184 that counter isn't a prize waiting for you tomorrow, it's an asset you're already holding, and skipping one evening destroys the whole thing, and people will reliably do a great deal more to avoid losing something they already have than to acquire something of identical value they don't, which is among the most replicated findings in behavioural economics and which a streak counter exploits with real efficiency.
 
 The cruelty is in the reset. A streak that decayed gently, from 184 to 170 after a missed day, would be fairer and would not work nearly as well. The all-or-nothing drop is the entire mechanism.
 
@@ -28,7 +28,7 @@ So when I say streaks work, I mean they work the way a cliff edge works. The eff
 
 ## The case for them, which I believe
 
-I am not building a toy. Someone learning a language needs to show up on days when they do not feel like it, and the honest truth is that consistency beats intensity by an enormous margin. Fifteen minutes on five ordinary days will beat two hours on one motivated Sunday, reliably, for the reasons I wrote about when discussing spacing.
+I'm not building a toy. Somebody learning a language has to show up on the days they don't feel like it, and the uncomfortable truth is that consistency beats intensity by a margin most people find implausible until they've watched it happen, fifteen minutes across five ordinary evenings will reliably outperform two focused hours on a single motivated Sunday, for exactly the reasons I wrote about when discussing spacing.
 
 Motivation cannot produce five ordinary days. Nobody is motivated on a Tuesday in February. Habit produces them, and habits need a reason to survive the first few weeks before they become automatic.
 
@@ -40,27 +40,27 @@ If I remove the streak, more people quit in week two. I am confident about that,
 
 Here is where it stops being comfortable.
 
-**It optimises for opening the app, not for learning.** The 11:52 session is the proof. The streak cannot tell the difference between a real lesson and a panicked tap-through, and the learner knows perfectly well which one they just did.
+It optimises for opening the app rather than for learning anything, and the 11:52 session is the proof. A counter can't tell the difference between a real lesson and a panicked tap-through. The learner can, and does, every time.
 
-**It punishes the wrong people.** A missed day is usually a life event. Illness, travel, a bad week, a child who would not sleep. The streak responds to all of these identically and without sympathy, and it responds hardest to the people whose lives are least controllable. The learner with a predictable routine never feels it. The one who most needs flexibility loses 184 days to a hospital appointment.
+It punishes the wrong people. A missed day is usually a life event, illness, travel, a bad week, a child who wouldn't sleep, and the streak responds to every one of those identically and without sympathy, which means it lands hardest on exactly the people whose lives are least controllable. Someone with a predictable routine never feels the mechanic at all. Someone who needed flexibility loses 184 days to a hospital appointment.
 
-**It can become the goal.** I have seen people genuinely upset about a lost streak in a language they had stopped learning weeks earlier. At that point the product has replaced the thing it was supposed to support, which is a kind of failure that looks like success in every metric I have.
+It can quietly become the goal. I've met people who were genuinely upset about a lost streak in a language they'd stopped learning weeks before, which is the point at which the product has replaced the thing it was supposed to be supporting, a failure that reads as success in every metric I have access to.
 
-**It is engineered dread.** That is the honest name for the 11:52 feeling. I designed a small recurring anxiety into somebody's evening, and I did it because it improves retention.
+And it's engineered dread. That's the honest name for the 11:52 feeling. I designed a small recurring anxiety into somebody's evening and I did it because it improves retention.
 
 ## What we actually do about it
 
 Not a resolution. Four positions I will defend, and one argument I keep losing.
 
-**A single missed day should not be able to delete six months.** Some forgiveness has to exist, and yes, it costs the mechanic some of its power. Worth it. The alternative is that your most effective feature is also the reason somebody leaves permanently after one bad week.
+A single missed day shouldn't be able to delete six months. Some forgiveness has to exist, and yes, it costs the mechanic a chunk of its power. Worth it anyway, because the alternative is that your most effective feature is simultaneously the reason somebody walks away permanently after one bad week in February.
 
-**The hour you choose is a moral decision.** An evening reminder, early enough that it is not a bedtime ultimatum, asks someone to spend time they still have. The same message at eleven asks them to rescue something before midnight. Those are different products, and the second one performs better, which is precisely why the hour needs defending.
+The hour you choose is a moral decision, which sounds overwrought until you sit with it. An evening reminder, early enough that it isn't a bedtime ultimatum, asks somebody to spend time they still have left in their day. The identical message at eleven asks them to rescue something before midnight. Those are different products wearing the same copy, and the second one performs better, which is exactly why the hour needs somebody defending it in the room.
 
-**Say what is actually at stake, not what is most frightening.** If there is something real waiting — words about to slip, a lesson part-finished — say that. Fall back to the streak only when there is nothing more honest to offer. People return for something of theirs that is going out. They resent being chased by a number.
+Say what's actually at stake rather than what's most frightening. If there's something real waiting, say that. Words about to slip away. A lesson left half-finished. Fall back to the counter only when there is genuinely nothing more honest on offer. People will come back for something of theirs that's going out. They resent being chased by a number.
 
-**Never imply knowledge you do not have.** A scheduled reminder has not looked at your session and should not write as though it has. Learners catch invented familiarity quickly, and once they do they discount everything else.
+And never imply knowledge you don't have. A reminder scheduled in advance hasn't looked at your last session and shouldn't be written as though it has. Learners catch invented familiarity surprisingly fast, usually within a week, and once they've caught it they quietly discount everything else the product tells them.
 
-**The one I keep losing:** where the counter sits on the home screen. I argue for today's lesson first and the numbers below it. The counter-argument is that people like seeing their numbers, which is true, and which is also exactly the argument you would make for every other part of this.
+The one I keep losing is where the counter sits on the home screen. I argue for today's lesson first, numbers underneath. The counter-argument is that people like seeing their numbers. That's true, and it is also precisely the argument you'd make for every other part of this.
 
 ## The line I try to hold
 

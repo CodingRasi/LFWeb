@@ -32,11 +32,11 @@ I find this framing clarifying and slightly deflating, because it removes the gr
 
 If the argument stopped there it would be too easy, so let me make the case against myself.
 
-**"Better than nothing" is how you justify something bad.** It is a genuinely dangerous standard, because almost anything clears it, and it has been used to defend a great deal of poor educational software. The moment "better than nothing" becomes the internal benchmark rather than the external one, quality stops improving. I notice the temptation in myself.
+"Better than nothing" is how people justify things that are bad. It's a genuinely dangerous standard because almost anything clears it, and it has been used to defend an enormous quantity of poor educational software over the last two decades. The moment it becomes your internal benchmark rather than your external one, quality stops moving. I notice the temptation in myself and I don't entirely trust my own resistance to it.
 
-**Cheap and adequate can displace good.** This is the real risk and it is not hypothetical. If an institution can buy software for every student instead of employing teachers for some of them, some will, and the people who lose the teacher are not the ones who could have paid. A tool that expands access for individuals can reduce it inside systems, and those two effects are easy to confuse because they point in opposite directions and we only ever measure the first.
+Cheap and adequate can displace good, and this is the real risk rather than a hypothetical one. If an institution can buy software for every student instead of employing teachers for some of them, some institutions will, and the students who lose the teacher won't be the ones whose parents could have paid anyway. A tool that expands access for individuals can reduce it inside systems, two effects pointing in opposite directions, easily confused, and we only ever measure the first.
 
-**Scale changes the ethics of a mistake.** A teacher who explains something badly affects thirty people. A model that explains it badly affects everyone using it, identically, until somebody notices. There is no distributed judgement in the system to catch it.
+Scale also changes the ethics of a mistake. A teacher who explains something badly affects thirty people in one room. A model that explains it badly affects everyone using it, identically, until somebody happens to notice, and there's no distributed human judgement anywhere in the system to catch it first.
 
 I do not think these cancel out the access argument. I think they are the reasons to be careful about *which* claims we make, and the claim "this replaces a teacher" is one I will not make, partly because it is false and partly because it is the claim that makes the displacement risk real.
 
@@ -54,7 +54,7 @@ Nobody puts "does not get bored" on a feature list. For speaking practice it may
 
 Not replacement. Redistribution.
 
-The hour with a human teacher becomes more valuable, not less, because the mechanical parts of practice move elsewhere. Drilling, repetition, vocabulary, the hundredth attempt at a sentence — none of that needed a person present, and all of it currently eats time that a person should be spending on judgement.
+The hour with a human teacher becomes more valuable, not less, because the mechanical parts of practice move elsewhere. Drilling, repetition, vocabulary, the hundredth attempt at a sentence. None of that needed a person present, and all of it currently eats time that a person should be spending on judgement.
 
 The teachers who are in trouble are the ones whose job is already mostly delivery: working through a textbook at a fixed pace, marking exercises a machine can mark. That work was undervalued and badly paid anyway, and I do not feel good about saying it, but pretending otherwise is not honest.
 

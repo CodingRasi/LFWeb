@@ -20,7 +20,7 @@ It is not "this lesson is easy". It is "we did not look".
 
 A genuine beginner does not mind being treated as a beginner, because the level is correct and the product feels accurate. The damage is specific to people arriving with something already in their heads, and that is most adults who download a language app. Very few are starting from nothing. Most are restarting.
 
-A restarter has a particular kind of patience and it is short. They already feel slightly foolish about the years that did not stick. Opening at *hallo, ich heiße* confirms the suspicion they arrived with: that those years counted for nothing.
+A restarter has a particular kind of patience, and it's short. They already feel slightly foolish about the years that didn't stick, they half-suspect they're the sort of person who doesn't finish things, and opening the app at *hallo, ich heiße* quietly confirms the exact suspicion they walked in carrying, that all of it counted for nothing and they're starting from the same place they were at fourteen.
 
 They did count. They understood half the sentence in the shop. But a first lesson at zero says otherwise, and some of them close the app.
 
@@ -30,31 +30,31 @@ Because a placement test is not a feature. It is content, once per language.
 
 Placing someone needs questions that discriminate between levels, in the language being learned, written by somebody who knows it well enough to know which errors mean what. A question that half of A2 and half of B1 answer correctly tells you nothing. Writing ones that genuinely separate levels is slow, and they do not translate, because what distinguishes A2 from B1 in Turkish is not what distinguishes them in Spanish.
 
-Starting everyone at zero also flatters your early numbers. Easy lessons get completed, and first-week completion looks excellent. The bill arrives in week three, quietly, as people stop opening the app — by which point almost nobody connects the silence to a decision made on the first screen.
+Starting everyone at zero also flatters your early numbers. Easy lessons get completed, and first-week completion looks excellent. The bill arrives in week three, quietly, as people stop opening the app, by which point almost nobody connects the silence to a decision made on the first screen.
 
 ## The direction I would rather err in
 
 There is an asymmetry here worth stating plainly, because it decides what a test should do when it is unsure.
 
-Place someone too low and you bore them. Place them too high and they meet a lesson they cannot do, and a beginner who fails their second lesson does not conclude that the placement was wrong. They conclude they are bad at languages, which is a belief many adults are already carrying and looking for evidence to confirm.
+Place somebody too low and you bore them. Place them too high and they hit a lesson they genuinely cannot do, and here is the asymmetry: a beginner who fails their second lesson does not conclude that your placement estimate was off by a level, they conclude that they are bad at languages, which is a belief an enormous number of adults are already carrying around and actively looking for evidence to confirm.
 
 Bored is recoverable. Discouraged is often not. So when the estimate is uncertain I want to land under rather than over, and that preference should be written down somewhere permanent, because otherwise it gets quietly reversed by whoever is optimising completion rates that quarter.
 
 ## Four things a placement test has to get right
 
-**It must not feel like an exam.** The person taking it has, on average, bad memories of language exams. If the first thing your product does is test them, you have recreated the room they are trying to escape.
+It must not feel like an exam. The person taking it has, on average, genuinely unpleasant memories of language exams, and if the very first thing your product does is test them you've rebuilt the room they were trying to leave.
 
-**It must be short enough that quitting is not tempting.** Every extra question improves the estimate slightly and increases the chance nobody finishes. The crossover arrives earlier than you would like.
+It has to be short enough that quitting isn't tempting. Every extra question improves the estimate a little and increases the odds that nobody finishes at all, and the crossover point arrives earlier than you'd like it to.
 
-**It must be allowed to be wrong.** A handful of questions is a small sample, and some of what it measures is how awake somebody was. The level it produces has to be a starting position, not a verdict.
+It has to be allowed to be wrong. A handful of questions is a small sample, and some of what it's measuring is how awake somebody happened to be. Whatever level comes out the other end is a starting position, not a verdict, and the course has to be able to move you afterwards.
 
-**It must explain itself.** "We will ask a few questions so you do not start from the beginning if you do not need to" takes one line and changes how the whole thing feels. People accept being measured when they understand what it buys them.
+And it should explain itself. "We'll ask a few questions so you don't start from the beginning if you don't need to" is one line and it changes the entire feel of the thing. People accept being measured when they can see what it buys them.
 
 ## The part I have not solved anywhere
 
 Placement sorts you onto a level. It does not capture the *shape* of what you know, and the shape is usually strange.
 
-A typical restarter has decent reading, patchy listening, a vocabulary full of classroom words and missing most of the useful ones, and almost no ability to produce a sentence under pressure. Calling that person A2 is a reasonable summary and a significant simplification. They are B1 at reading and A1 at speaking, and one number hides it.
+A typical restarter reads reasonably well, listens patchily, carries a vocabulary stuffed with classroom nouns while missing most of the words you'd actually need in a station, and can produce almost nothing at all under time pressure with somebody watching. Calling that person A2 is a reasonable summary and a significant lie by compression. They're B1 at reading and A1 at speaking, and the single number hides exactly the gap that matters.
 
 I do not have a clean answer. Placing conservatively and letting the first weeks of review expose the gaps fixes it slowly rather than immediately, which is better than nothing and not what I would call solved.
 

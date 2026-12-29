@@ -14,7 +14,7 @@ legal/                              imprint, terms, privacy
 ```
 
 There is no backend. GitHub Pages can only serve files, so the two things that need a
-server — the waitlist and the Creator Program application — are both Tally forms. The
+server, the waitlist and the Creator Program application, are both Tally forms. The
 site holds no secret and stores nothing itself.
 
 ## Local preview
@@ -52,7 +52,7 @@ A paragraph.
 **The date is the publishing calendar.** An article dated in the future is
 committed but held out of the build until its day arrives, so you can write and
 review a month ahead. The deploy workflow runs on a cron at 07:00 UTC every
-Wednesday and Saturday to pick up whatever has come due — Fizza publishes
+Wednesday and Saturday to pick up whatever has come due. Fizza publishes
 Wednesday, Rasul publishes Saturday. `python3 tools/build_tech.py --drafts`
 previews scheduled articles locally without publishing them.
 
@@ -63,7 +63,7 @@ voice guide, and it lists what gets an article killed.
 Then run `python3 tools/build_tech.py`. It renders each article, rebuilds
 `tech/index.html` and `tech/feed.xml`, and rewrites the block between the
 `<!-- tech:start -->` and `<!-- tech:end -->` markers in `sitemap.xml`. The deploy
-workflow runs the same command, so pushing the Markdown is enough — the generated
+workflow runs the same command, so pushing the Markdown is enough, because the generated
 HTML is gitignored on purpose and never committed.
 
 The supported Markdown subset is listed at the top of the script: headings, lists,
@@ -109,4 +109,4 @@ the three `href`s in `index.html` that carry `data-waitlist-open`.
   updates"** before any update goes out: the Privacy Policy and the form both promise
   that confirmation, and Tally cannot do it on the free plan (email verification is a
   Tally Business feature). Buttondown and MailerLite do double opt-in on free tiers.
-  The single launch email itself does not need this — it is the step people asked for.
+  The single launch email itself does not need this, because it is the step people asked for.

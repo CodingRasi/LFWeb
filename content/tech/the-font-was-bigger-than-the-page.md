@@ -1,42 +1,42 @@
 ---
 title: Your typeface is probably the heaviest thing on the page
-description: A landing page with no images and no framework can still take three seconds to show a word, because the fonts arrive last and the text waits for them. Here is what I do instead.
+description: A landing page with no images and no framework can still sit there showing nothing for three seconds, because the browser is waiting on fonts before it will draw a single word.
 author: rasul
 date: 2026-12-26
 tag: Engineering
 ---
 
-Open a site on a bad connection. A train, a lift, a hotel with ambitious marketing and no bandwidth.
+Open a site on bad wifi. A train, a lift, a hotel whose marketing mentions "high-speed internet".
 
-The layout appears. The boxes are in the right places, the colours are right, everything is positioned correctly.
+The layout arrives. Boxes in the right places, colours right, images loading, everything structurally present.
 
-And every piece of text is missing.
+And all the text is gone.
 
-You are looking at a page that has fully loaded except for the part you came for. Then, after a second or two, the words appear all at once and the layout jumps slightly as they do.
+You're looking at a page that has essentially finished loading except for the part you came for. Then a second or two later the words appear in a rush, the layout shifts a few pixels as they land, and you start reading.
 
-That is a font problem, and it is almost always self-inflicted.
+That's a font problem. It's almost always self-inflicted, and it's one of the few performance issues where the fix takes an afternoon and the benefit lands squarely on the people having the worst time.
 
-## Why is the text invisible?
+## Why is the text invisible rather than, say, ugly?
 
-Because by default a browser asked to use a web font will wait for it.
+Because a browser asked to use a web font will wait for it, and the waiting has a name.
 
-The specification calls this the block period. The browser knows the text should be set in your typeface, that typeface is still downloading, so rather than show the wrong thing it shows nothing. Chrome blocks for about three seconds. Then it gives up and uses a fallback.
+The spec calls it the block period. The browser knows the text is meant to be set in your typeface, your typeface is still coming down the wire, and rather than draw the wrong thing it draws nothing at all. Chrome blocks for roughly three seconds before giving up and falling back.
 
-So the worse someone's connection is, the longer your page shows them nothing at all. The failure is concentrated entirely on the people least able to absorb it.
+So the worse somebody's connection is, the longer your page shows them a blank rectangle. That is worth reading twice, because it means the failure is concentrated entirely on the people least equipped to absorb it.
 
 ## Four weights is four files
 
-Here is the arithmetic most pages get wrong.
+This is the arithmetic that catches people out.
 
-A typeface is not one download. If your design uses regular, medium, semibold and bold, that is four files. Add italics and it is eight. Each one is a separate request, and together they frequently outweigh every image on the page.
+A typeface isn't a download, it's several. If the design uses regular, medium, semibold and bold, that's four files. Add italics and you're at eight. Each is a separate request, and collectively they routinely outweigh every image on the page put together.
 
-Which means a landing page with no photography, no video and no framework can still be dominated, in bytes and in waiting, by the letters.
+Which produces the slightly absurd situation where a landing page with no photography, no video, no framework and no analytics is still dominated, in bytes and more importantly in waiting, by the letters.
 
-## What I actually do
+## What I do instead
 
-Four things, in order of how much they matter.
+Four things. The first one does most of the work.
 
-**One variable font instead of several static ones.** A variable font carries a weight axis, so a single file covers everything from light to black:
+A variable font replaces the whole family. One file carries a weight axis, so everything from light to black comes out of a single request:
 
 ```css
 @font-face {
@@ -48,43 +48,41 @@ Four things, in order of how much they matter.
 }
 ```
 
-That `font-weight: 300 900` is the whole trick. One file, every weight from 300 to 900, and the design can use as many as it likes for no additional cost.
+`font-weight: 300 900` is the whole trick. One file, every weight in that range, and the design can use as many of them as it likes at no additional cost. Which, incidentally, changes how you design, because once weights are free you stop rationing them.
 
-**`font-display: swap`.** This single declaration removes the invisible-text period. The browser renders immediately in a fallback and swaps when the real font arrives. The text reflows, which is slightly ugly, and I will take slightly ugly over blank every time.
+`font-display: swap` is the line that removes the blank rectangle entirely. The browser renders immediately in a fallback and swaps when the real font lands. Yes, the text reflows. Reflow is mildly ugly and I'll take mildly ugly over nothing at all, every single time, without needing to think about it.
 
-**Self-host it.** Fonts from a third party cost you a DNS lookup, a TLS handshake and a connection to a host you do not control, before a byte of font arrives. Shared caching across sites has not worked for years because browsers partition their caches. You are paying the privacy and latency cost of a CDN for a benefit that no longer exists.
+Self-host the file. A font from a third-party CDN costs you a DNS lookup, a TLS handshake and a connection to a host you don't control before a single byte of font arrives, and the one thing that used to justify all that, a shared cache across every site using the same font, stopped working years ago when browsers partitioned their caches to close a tracking hole. You're paying the full privacy and latency bill for a benefit that no longer exists.
 
-**Preload the one that matters.**
+Then preload the one that matters:
 
 ```html
 <link rel="preload" href="assets/fonts/Figtree-Variable.woff2"
       as="font" type="font/woff2" crossorigin>
 ```
 
-Without this the browser does not discover the font until it has parsed the CSS that mentions it, which is late. Preload moves it to the front of the queue.
+Without this the browser doesn't even discover the font until it has downloaded and parsed the CSS that mentions it, which is late. Preload jumps the queue.
 
-The `crossorigin` attribute is not optional, even for a file on your own domain. Fonts are fetched in anonymous mode, and without it the browser downloads the file twice. I have watched people spend an afternoon on that one.
+And `crossorigin` is not optional, even when the file is on your own domain, because fonts are fetched in anonymous mode and leaving it off makes the browser download the thing twice. I have watched a genuinely good engineer lose most of a Thursday to that.
 
-## The rule I would give someone
+## One font, not four
 
-Preload exactly one font file. The one that sets the first thing a visitor reads.
+Preload exactly one file: the one that sets the first thing somebody reads.
 
-Preloading everything is the same as preloading nothing, because you have told the browser that four things are equally urgent and it has only so much bandwidth to allocate. The second and third weights can arrive normally. Nobody is reading your bold text first.
+Preloading everything is identical to preloading nothing. You've told the browser that four resources are equally urgent, it has a finite amount of bandwidth to hand out, and now it's allocating that bandwidth across four things instead of putting it behind the one you actually needed first. Nobody reads your bold text before your body text.
 
-## What about not using a web font at all?
+## The option I didn't take
 
-It is a real option and I want to be fair to it.
+System fonts cost nothing at all, render instantly, never flash, never reflow, and on current operating systems they genuinely look good. For documentation, internal tools, anything where the typeface isn't doing identity work, it's often just the right answer and choosing it isn't a compromise.
 
-The system font stack costs zero bytes, renders instantly, has no flash and no reflow, and on modern operating systems looks genuinely good. For a documentation site or an internal tool it is often the correct answer, and choosing it is not a compromise.
+I didn't choose it here, because this site's job is to make an unlaunched product feel like a real company, and typography does a surprising amount of that work. That's a deliberate trade with a known cost: one file, preloaded, swapped.
 
-I did not choose it here, because the typeface is doing identity work on a page whose job is to make an unlaunched product feel like a real one. That is a deliberate trade with a cost attached, and the cost is one file, preloaded, with `swap`.
+What I'd object to is paying that cost without noticing. Four static weights, from a third-party CDN, no preload, no `font-display`. That's the default configuration of an enormous number of sites, and essentially nobody chose it on purpose.
 
-What I would not accept is paying that cost by accident. Four static weights from a third-party CDN with no preload and no `font-display` is the default configuration of a great many sites, and nobody chose it.
+## Five minutes to check your own
 
-## How to check yours in a minute
+Open your site, throttle the network to something slow in devtools, and reload while watching the text.
 
-Open your site in a browser, throttle the network to something slow, and reload.
+Missing for a beat and then appearing means you're blocking. A hard layout jump when it lands means your fallback's metrics are a long way from your real font. Several font files in the waterfall means you're paying for weights nobody is looking at.
 
-Watch what happens to the text. If it is missing for a beat and then appears, you are blocking. If the layout jumps hard when it arrives, your fallback metrics are far from your real font. If you see several font files in the waterfall, you are paying for weights nobody looks at.
-
-It is five minutes of work and it disproportionately helps whoever is reading you from a train.
+Whatever you find disproportionately affects whoever's reading you from a train.

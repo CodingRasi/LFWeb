@@ -10,7 +10,7 @@ Open a German course at A1 and you will eventually meet a sentence like this one
 
 > The accusative case marks the direct object of the verb.
 
-Read it as the learner reads it. *Accusative* is a word they have never used in any language. *Case* means something about luggage. *Direct object* is a term from a grammar lesson they had at thirteen and forgot by fourteen.
+Read it the way the learner reads it. *Accusative* is a word they've never used in any language, including their own. *Case* means something about luggage. *Direct object* is a term from a grammar lesson they sat through at thirteen and had comprehensively forgotten by fourteen, which is not a failing on their part, almost nobody retains the metalanguage of their own first language, because almost nobody ever needs it.
 
 Three unknown terms, in a sentence that exists to make something clear.
 
@@ -20,7 +20,7 @@ Now imagine that sentence is also written in German.
 
 There is an old frustration with monolingual dictionaries. You look up a word, and the definition contains two words you also do not know. You look those up. Their definitions contain more.
 
-At some level of fluency this is a wonderful way to learn, and that is why advanced learners are told to use monolingual dictionaries. Below that level it is a trap with no floor. You started with one gap and you now have five.
+Past a certain level of fluency this is a wonderful way to learn, which is exactly why advanced learners get told to switch to monolingual dictionaries and why that advice is good. Below that level it's a trap with no floor underneath it: you arrived with one gap, you looked it up in good faith, and you now have five gaps and less confidence than you started with.
 
 Grammar explanations have exactly this shape, and the problem arrives earlier than people expect. Vocabulary can be guessed from context. An explanation cannot. If you misread the explanation, you do not know that you misread it, and you build the rule wrong and practise it wrong for a month.
 
@@ -28,17 +28,17 @@ Grammar explanations have exactly this shape, and the problem arrives earlier th
 
 I want to state the other side fairly, because people who hold it are not being precious.
 
-Maximum exposure is a real principle. Every sentence you read in the target language is practice. Switch to English and you have spent thirty seconds not learning German. Across a course, those seconds add up to hours.
+Maximum exposure is a real principle and I would not want to argue against it carelessly. Every sentence you read in the target language is practice, switching to English means thirty seconds spent not learning German, and across a full course those thirty-second stretches accumulate into genuine hours of lost contact with the thing you are supposedly immersed in.
 
 There is also a dependency worry. Keep translating and the learner never develops the tolerance for ambiguity that reading in a foreign language requires. They will always reach for the crutch, and the crutch will always be available, so they never learn to limp without it.
 
-Both of these are correct. They are correct about *input* — the sentences, the dialogues, the exercises, the thing you are learning. I agree with the maximalists about all of that.
+Both of these are correct. They are correct about *input*: the sentences, the dialogues, the exercises, the thing you are learning. I agree with the maximalists about all of that.
 
 They are wrong about the explanation, and the distinction is the whole argument.
 
 ## Explanation is not input
 
-An explanation is not practice. It is scaffolding. It exists to make the next twenty minutes of actual practice land correctly, and then its job is finished.
+An explanation isn't practice. It's scaffolding. It exists to make the next twenty minutes of genuine practice land correctly, and the moment those twenty minutes are underway its job is finished and it can be forgotten entirely without anybody losing anything.
 
 Scaffolding in the target language fails at being scaffolding. The learner either understands it, in which case they did not need it, or misunderstands it, in which case the twenty minutes that follow are built on a wrong rule. Occasionally they give up on the explanation entirely and pattern-match their way through the exercises, which produces correct answers and no understanding at all.
 

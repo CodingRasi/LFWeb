@@ -240,7 +240,7 @@ const openWaitlist = async () => {
 
 document.querySelectorAll('[data-waitlist-open]').forEach(trigger => {
   trigger.addEventListener('click', event => {
-    /* A modified or middle click means "open it in a new tab" — let the link
+    /* A modified or middle click means "open it in a new tab", so let the link
        do exactly that. */
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();

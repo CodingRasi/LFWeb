@@ -12,7 +12,7 @@ assembled rather than said, it goes.
 
 ## The two voices
 
-### Rasul — engineering, AI, platforms
+### Rasul: engineering, AI, platforms
 
 Derived from [codingrasi.medium.com](https://codingrasi.medium.com). The moves
 that make it recognisable:
@@ -56,7 +56,7 @@ cannot"). Casual pieces use them freely. Pick one per article and hold it.
 **Cite real sources when making a factual claim**, with a footnote marker.
 Never invent one.
 
-### Fizza — learning design, curriculum, language
+### Fizza: learning design, curriculum, language
 
 **Same voice, different vantage point.** Every move above applies: the scenario
 opening, the question headings, the stated opinion, the one carrying analogy,
@@ -87,6 +87,30 @@ the same point as naming the hour we chose, and tells a competitor nothing.
 
 If an article needs a product fact to work, it needs sign-off from both founders
 before it is committed. Default to leaving it out.
+
+## Texture: why detectors flag good writing
+
+Machine prose is statistically *even*. Sentences cluster around the same
+length, paragraphs are the same size, every section has the same shape, and
+there are no long winding ones. Careful editing produces the same evenness,
+which is why AI detectors flag well-edited human writing too.
+
+Run `python3 tools/texture.py content/tech/*.md` before committing. Targets:
+
+- **burstiness above 0.60**: sentence-length variation relative to the mean
+- **at least 5% of sentences 35 words or longer**: real writing has long,
+  subclause-heavy sentences that go somewhere unexpected before they finish
+- **under 55% of sentences in the 12–25 word band**
+- **zero bold-lead bullet blocks.** `**Thing.** Explanation.` repeated four
+  times is the single loudest structural tell. Write it as prose.
+- **vary the heading count per article.** Thirteen articles with six headings
+  each is a signature.
+
+Contractions are fine and often better. A tricolon flag on a genuine technical
+list ("headings, paragraphs, bold and italic") is a false positive, so ignore it.
+
+None of this is about deceiving anybody. The writing is genuinely ours, and it
+should not read as though a template produced it.
 
 ## What gets an article killed
 
@@ -130,10 +154,10 @@ thing we do not do. The domain is `lingofisy.com`, and that sets the boundary.
 **Publish here** when the piece touches language, learning, speech, AI, mobile
 or web craft. Roughly:
 
-- *Craft* — engineering and learning-design arguments from experience. Code
+- *Craft*: engineering and learning-design arguments from experience. Code
   examples come from this public website repository, which anyone can already
   read, never from the app.
-- *Opinion* — AI, education technology, the language-learning industry.
+- *Opinion*: AI, education technology, the language-learning industry.
 
 **Keep on Medium** anything that is purely Rasul's personal technical brand with
 no line back to this work: iOS release rundowns, Swift tips, crypto. Those have
