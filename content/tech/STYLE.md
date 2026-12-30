@@ -145,27 +145,30 @@ button" is worth something.
 
 ---
 
-## Scope: what belongs here and what belongs on Medium
+## Scope
 
-Two articles a week is roughly a hundred a year. Almost all of it has to be
-general writing, because the alternative is publishing the app, which is the one
-thing we do not do. The domain is `lingofisy.com`, and that sets the boundary.
+Two articles a week is roughly a hundred a year, so this cannot run on Lingofisy
+internals alone, and it was never meant to. Most of it is ordinary technical and
+educational writing from two people who happen to be building a language app.
 
-**Publish here** when the piece touches language, learning, speech, AI, mobile
-or web craft. Roughly:
+**Rasul** writes engineering. React Native in production, native modules, build
+and release pain, iOS and Android platform releases and what they actually change
+for people shipping apps, performance, privacy, architecture decisions and the
+ones that turned out wrong. A piece about a new iOS version belongs here. So does
+a post about a React Native upgrade that broke something.
 
-- *Craft*: engineering and learning-design arguments from experience. Code
-  examples come from this public website repository, which anyone can already
-  read, never from the app.
-- *Opinion*: AI, education technology, the language-learning industry.
+**Fizza** writes learning design. Curriculum, how people acquire a language, what
+the research supports, what courses measure instead of what matters, and the
+decisions behind a syllabus.
 
-**Keep on Medium** anything that is purely Rasul's personal technical brand with
-no line back to this work: iOS release rundowns, Swift tips, crypto. Those have
-an audience there and dilute a company domain here. Link between the two freely.
+Either of them may write opinion: AI, education technology, the industry.
 
-The working rule: **an article should be one only we could have written.** If
-any competent writer with a search engine could produce it, it is not worth the
-slot.
+Lingofisy itself appears when it is the honest example, and only within the
+disclosure rule above. It is one source of material among several, not the
+subject of the blog.
+
+The test is whether the piece is worth somebody's ten minutes, not whether it
+mentions the product.
 
 ---
 
