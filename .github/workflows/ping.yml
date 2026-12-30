@@ -1,0 +1,9 @@
+# Temporary diagnostic: proves whether ANY job in this repo can get a runner.
+# Delete after the deploy queue issue is resolved.
+name: Runner ping
+on: [push, workflow_dispatch]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runner acquired at $(date -u)"
