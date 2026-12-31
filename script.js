@@ -12,13 +12,15 @@
 const header = document.querySelector('[data-header]');
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const motion = matchMedia('(prefers-reduced-motion:reduce)');
 const hasIO = 'IntersectionObserver' in window;
-const hasTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'view()');
+const hasTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'view()') &&
+  CSS.supports('animation-range', 'contain 0% contain 100%') && CSS.supports('view-timeline-name', '--story');
 const story = document.querySelector('.story');
 /* Mirrors the media query that gates the pinned stage: the hero's waitlist
    form needs 760px of height on a narrow screen. */
-const pinned = () => hasTimeline && !calm && innerHeight >= 560 && (innerWidth >= 951 || innerHeight >= 760);
+const stageSize = matchMedia('(min-width:951px) and (min-height:560px), (min-height:760px)');
+const pinned = () => hasTimeline && !motion.matches && stageSize.matches;
 const headerH = () => (header ? header.offsetHeight : 78) + 14;
 
 /* ---------- scrolling ---------- */
@@ -36,7 +38,7 @@ const scrollToY = y => {
 
   /* Past ~2.6 screens the pinned stage would flicker through every
      keyframe on the way. Land directly instead. */
-  if (calm || dist > innerHeight * 2.6) { scrollTo(0, to); return; }
+  if (motion.matches || dist > innerHeight * 2.6) { scrollTo(0, to); return; }
 
   const dur = Math.min(820, 260 + dist * 0.22);
   const t0 = performance.now();
@@ -203,20 +205,6 @@ document.querySelectorAll('[data-form-load]').forEach(btn => {
   });
 });
 
-/* ---------- store buttons ---------- */
-/* These used to fire a native alert(). The note under the buttons now
-   carries the message and flashes when one is pressed. */
-document.querySelectorAll('[data-store]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const note = btn.closest('.stores')?.parentElement?.querySelector('[data-store-note]');
-    if (!note) return;
-    note.classList.remove('is-flash');
-    void note.offsetWidth;
-    note.classList.add('is-flash');
-    setTimeout(() => note.classList.remove('is-flash'), 1600);
-  });
-});
-
 /* ---------- waitlist ----------
    Lingofisy has not launched, so joining the waitlist is the only conversion on
    the page. The list itself is a Tally form: this site is static, so the
@@ -246,15 +234,15 @@ document.querySelectorAll('[data-waitlist-open]').forEach(trigger => {
     event.preventDefault();
     if (trigger.getAttribute('aria-busy') === 'true') return;
 
+    if (menuOpen()) {
+      setMenu(false);
+      toggle?.focus({ preventScroll: true });
+    }
     trigger.setAttribute('aria-busy', 'true');
     openWaitlist()
       .catch(() => {
-        /* The popup could not open, so fall back to the page the link points
-           at rather than leaving the visitor with a button that does nothing.
-           A new tab, to match the target the markup asks for; if the browser
-           blocks it, go there in this one instead of silently doing nothing. */
-        const href = trigger.getAttribute('href') || WAITLIST_URL;
-        if (!window.open(href, '_blank', 'noopener')) location.href = href;
+        // After an async failure, a new tab may be blocked.
+        location.assign(trigger.href || WAITLIST_URL);
       })
       .finally(() => trigger.removeAttribute('aria-busy'));
   });
@@ -270,6 +258,7 @@ const backdrop = document.querySelector('[data-consent-backdrop]');
 const consentRead = () => { try { return JSON.parse(localStorage.getItem(consentKey) || 'null'); } catch { return null; } };
 let consentReturn = null;
 
+// A saved preference for this version must not authorize future trackers.
 const consentWrite = analytics => {
   try {
     localStorage.setItem(consentKey, JSON.stringify({ essential: true, analytics: Boolean(analytics), updatedAt: new Date().toISOString() }));
@@ -278,7 +267,9 @@ const consentWrite = analytics => {
   if (modal) modal.hidden = true;
   if (backdrop) backdrop.hidden = true;
   document.body.classList.remove('consent-open');
-  consentReturn?.focus();
+  if (consentReturn?.closest('footer')) consentReturn.focus();
+  else document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
+  consentReturn = null;
 };
 const consentOpen = () => {
   if (!modal) return;
@@ -306,14 +297,25 @@ document.querySelector('[data-consent-save]')?.addEventListener('click', () => c
 backdrop?.addEventListener('click', consentClose);
 
 addEventListener('keydown', e => {
+  if (e.key === 'Tab' && modal && !modal.hidden) {
+    const controls = modal.querySelectorAll('button, input');
+    const first = controls[0], last = controls[controls.length - 1];
+    if (document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+    return;
+  }
   if (e.key !== 'Escape') return;
   if (modal && !modal.hidden) return consentClose();
-  if (menuOpen()) setMenu(false);
+  if (menuOpen()) {
+    setMenu(false);
+    toggle?.focus({ preventScroll: true });
+  }
 });
 
 /* ---------- header state ---------- */
-/* CSS owns the camera. JS only reads what CSS cannot: how dark the
-   ground under the header is, and which nav item is current. */
+/* Keep header and stage colours in sync, including restored scroll positions. */
 const progress = () => {
   if (!story) return 0;
   const r = story.getBoundingClientRect(), span = r.height - innerHeight;
@@ -354,25 +356,35 @@ const onScroll = () => {
     ticking = false;
     header?.classList.toggle('scrolled', scrollY > 12);
     markCurrent();
-    if (!pinned() || !story) { header?.classList.remove('on-dark'); return; }
-    const p = progress(), inStage = story.getBoundingClientRect().top <= 1;
-    /* navy ground is solid .1828-.6984, the closing gradient from .9242 */
-    header?.classList.toggle('on-dark', inStage && ((p > .17 && p < .71) || p > .93));
+    if (!pinned() || !story) {
+      header?.classList.remove('on-dark');
+      if (story?.hasAttribute('data-scene')) story.removeAttribute('data-scene');
+      return;
+    }
+    const p = progress();
+    const scene = p >= .92 ? 'launch' : p >= .71 ? 'courses' : p >= .17 ? 'demo' : 'intro';
+    if (story.dataset.scene !== scene) story.dataset.scene = scene;
+    const dark = scene === 'demo' || scene === 'launch';
+    header?.classList.toggle('on-dark', dark && story.getBoundingClientRect().bottom > headerH());
   });
 };
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll, { passive: true });
+addEventListener('pageshow', onScroll);
+motion.addEventListener?.('change', onScroll);
+stageSize.addEventListener?.('change', onScroll);
 onScroll();
 
-/* ---------- reveals where scroll timelines are unsupported ---------- */
-if (!calm && hasIO && !hasTimeline) {
-  document.documentElement.classList.add('js-reveal');
-  const sel = '.slot,.world,.faq-head>*,.faq-list details,.get-strip>div';
-  const io = new IntersectionObserver(
-    es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-    { rootMargin: '0px 0px -10% 0px', threshold: .14 }
-  );
-  document.querySelectorAll(sel).forEach(n => io.observe(n));
+// Keep content visible by default. Never tie control opacity to view progress.
+if (hasIO && !motion.matches) {
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      io.unobserve(entry.target);
+      entry.target.classList.add('enter-view');
+    }
+  });
+  document.querySelectorAll('.faq-head, .faq-list details, .footer-links>div').forEach(el => io.observe(el));
 }
 
 /* Keyboard focus drives the stage.

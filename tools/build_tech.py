@@ -285,7 +285,7 @@ def chrome_head(root: str, title: str, description: str, canonical: str, extra: 
   <meta name="theme-color" content="#142150">
   <link rel="alternate" type="application/rss+xml" title="{SECTION}" href="{SITE}/tech/feed.xml">
   <title>{t}</title>
-  <link rel="stylesheet" href="{root}styles.css?v=56">{extra}
+  <link rel="stylesheet" href="{root}styles.css?v=59">{extra}
 </head>"""
 
 
@@ -325,7 +325,7 @@ def chrome_footer(root: str) -> str:
         f'<a href="{root}legal/terms.html">Terms</a><a href="{root}legal/privacy.html">Privacy</a>'
         f'<button class="footer-consent" type="button" data-consent-customize>Privacy settings</button>'
         f'<a href="{root}">lingofisy.com</a></span></div></footer>\n'
-        f'  <script defer src="{root}script.js?v=27"></script>\n'
+        f'  <script defer src="{root}script.js?v=29"></script>\n'
         f'{consent(root)}\n</body>\n</html>\n'
     )
 
@@ -334,9 +334,9 @@ def consent(root: str) -> str:
     return (
         '<div class="consent-backdrop" data-consent-backdrop hidden></div>'
         '<section class="consent-banner" data-consent-banner aria-label="Privacy choices" hidden>'
-        '<div class="consent-copy"><p class="consent-kicker">Your privacy matters</p><h2>We use cookies</h2>'
-        '<p>Lingofisy uses essential storage to keep this website working and remember your privacy choice. '
-        'Optional analytics will only be used if you allow them.</p>'
+        '<div class="consent-copy"><p class="consent-kicker">Your privacy matters</p><h2>Cookies and privacy</h2>'
+        '<p>We save your choice in this browser. '
+        'Website analytics are currently off.</p>'
         f'<a href="{root}legal/privacy.html">Read our privacy policy ↗</a></div>'
         '<div class="consent-actions">'
         '<button class="consent-button consent-button-quiet" type="button" data-consent-reject>Reject optional</button>'
@@ -348,9 +348,8 @@ def consent(root: str) -> str:
         '<p class="consent-kicker">Privacy settings</p><h2 id="consent-title">Choose what you share</h2></div>'
         '<button class="consent-close" type="button" data-consent-close aria-label="Close privacy settings">'
         '×</button></div><p class="consent-modal-intro">You can change your preferences at any time. '
-        'Essential storage is always active because it is needed for the site to work.</p>'
-        '<div class="consent-option"><div><strong>Essential</strong><span>Required for basic site '
-        'functionality and remembering your choice.</span></div><span class="consent-always">Always on</span></div>'
+        'Your choice applies to this browser.</p>'
+        '<div class="consent-option"><div><strong>Essential</strong><span>Remembers your privacy choice.</span></div><span class="consent-always">Always on</span></div>'
         '<label class="consent-option consent-option-toggle"><div><strong>Analytics</strong>'
         '<span>Helps us understand which pages are useful. Not currently active on Lingofisy.</span></div>'
         '<input type="checkbox" data-consent-analytics><span class="consent-switch" aria-hidden="true"></span>'

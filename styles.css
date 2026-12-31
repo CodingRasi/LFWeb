@@ -2,7 +2,7 @@
 
 /* ===== design system: tokens and typeface unchanged ===== */
 :root{
-  --blue:#1f70e6;--teal:#2bbdb9;--orange:#f39a38;--coral:#ef5964;--navy:#142150;
+  --blue:#1b66d4;--teal:#2bbdb9;--orange:#f39a38;--coral:#ef5964;--navy:#142150;
   --text:#172142;--muted:#66718c;--canvas:#f5faff;--line:#dbe7f4;--white:#fff;
   /* t*t*(3-2*t) sampled every 10%: smoothstep as a CSS easing */
   --ease:linear(0,.028 10%,.104 20%,.216 30%,.352 40%,.5 50%,.648 60%,.784 70%,.896 80%,.972 90%,1);
@@ -44,17 +44,12 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .text-link{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;font-weight:700}
 .hero-actions{display:flex;align-items:center;gap:24px;margin-top:28px}
 .stores{display:flex;gap:10px;margin-top:26px}
-.stores a,.stores button{cursor:pointer;text-align:left;font:inherit;display:flex;align-items:center;gap:10px;min-width:176px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;color:var(--navy);background:#fff;box-shadow:0 10px 22px #14215014;transition:transform .2s,box-shadow .2s}
-.stores a:hover,.stores button:hover{transform:translateY(-2px);box-shadow:0 14px 26px #1421501f}
-.stores a>b,.stores button>b{display:inline-flex;flex:none;align-items:center;line-height:1}
+.stores a,.stores .store-badge{text-align:left;font:inherit;display:flex;align-items:center;gap:10px;min-width:176px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;color:var(--navy);background:#fff;box-shadow:0 10px 22px #14215014;transition:transform .2s,box-shadow .2s}
+.stores a:hover{transform:translateY(-2px);box-shadow:0 14px 26px #1421501f}
+.stores a>b,.stores .store-badge>b{display:inline-flex;flex:none;align-items:center;line-height:1}
 .stores b svg{display:block;width:26px;height:26px}
-.stores a span,.stores button span{font-size:14px;font-weight:700;line-height:1.25}
-.stores small{display:block;font-size:8px;color:var(--muted)}
-.store-note{display:block;margin:13px 0 0;color:var(--muted);font-size:11px;transition:color .3s,transform .3s}
-.store-note.is-flash{color:var(--blue);font-weight:700;transform:translateY(-2px)}
-.store-note a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.get-strip .store-note{color:#bdd0e8}
-.get-strip .store-note.is-flash{color:#86d9d5}
+.stores a span,.stores .store-badge span{font-size:14px;font-weight:700;line-height:1.25}
+.stores small{display:block;font-size:11px;color:var(--muted)}
 .trust-row{display:flex;align-items:center;gap:14px;margin-top:34px}
 .trust-row p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 .trust-row strong{color:var(--text)}
@@ -66,7 +61,7 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .site-header{height:78px;display:flex;align-items:center;position:fixed;inset:0 0 auto;z-index:40;background:#ffffffd9;backdrop-filter:blur(18px);transition:box-shadow .3s,background .4s,color .4s}
 .site-header.scrolled{box-shadow:0 5px 24px #14215014}
 .site-header.on-dark{background:#142150cc;color:#fff}
-.site-header.on-dark nav{color:#c3d2e9}
+.site-header.on-dark nav:not(.open){color:#c3d2e9}
 .site-header.on-dark .menu-toggle i{background:#fff}
 .nav-wrap{display:flex;align-items:center;justify-content:space-between}
 .brand{display:inline-flex;align-items:center;gap:10px;font:800 21px Figtree;letter-spacing:-.04em}
@@ -78,7 +73,7 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .site-header nav a:hover{color:var(--blue)}
 .site-header nav a[aria-current]{color:var(--blue)}
 .site-header nav a[aria-current]:not(.nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:currentColor}
-.site-header.on-dark nav a:hover,.site-header.on-dark nav a[aria-current]{color:#86d9d5}
+.site-header.on-dark nav:not(.open) a:hover,.site-header.on-dark nav a[aria-current]{color:#86d9d5}
 .nav-cta{color:#fff!important;background:var(--blue);padding:11px 17px;border-radius:99px;box-shadow:0 8px 16px #1f70e633}
 .nav-cta b{margin-left:5px}
 /* Seven nav items plus the CTA is as wide as the bar gets; tighten the gap
@@ -114,7 +109,7 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 
 /* the phone: one frame, a filmstrip of real captures inside it */
 .device{position:relative;z-index:2;height:min(590px,64svh);aspect-ratio:390/844;padding:0;border:10px solid #0d1733;border-radius:44px;background:#0d1733;box-shadow:0 34px 72px #14215045}
-.viewport{position:relative;height:100%;overflow:hidden;border-radius:34px;background:#eef4fd}
+.viewport{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:34px;background:#eef4fd}
 .device{--shot-ar:390/844}
 .shot-strip{display:block;height:1100%}
 .shot{display:block;width:100%;height:calc(100% / 11);object-fit:cover;object-position:top center}
@@ -190,12 +185,13 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .waitlist-note{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
 .waitlist-legal{margin:0;font-size:11px;color:var(--muted)}
 .waitlist-legal a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.waitlist-row .button[aria-busy='true']{cursor:progress;opacity:.65}
+[data-waitlist-open][aria-busy='true']{cursor:progress}
 @media (max-width:540px){.waitlist{padding:16px;gap:10px}.waitlist-row .button{width:100%;justify-content:center}}
 .get-strip .stage-lead a{color:#86d9d5;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .get-strip>div:last-child{display:grid;justify-items:start}
 .get-strip .stores{margin:0}
-.get-strip .stores a,.get-strip .stores button{border-color:#ffffff4d;color:#fff;background:#ffffff1a;box-shadow:none}
+.get-strip .store-note{margin:13px 0 0;color:#bdd0e8;font-size:12px}
+.get-strip .stores a,.get-strip .stores .store-badge{border-color:#ffffff4d;color:#fff;background:#ffffff1a;box-shadow:none}
 .get-strip .stores small{color:#bdd0e8}
 
 footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
@@ -217,7 +213,7 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
 .footer-legal{display:flex;flex-wrap:wrap;gap:16px}
 .footer-legal a{color:#7889a8;transition:color .2s}
 .footer-legal a:hover{color:#b9c6dc}
-/* ===== consent + legal (carried over unchanged) ===== */
+/* ===== consent + legal ===== */
 .consent-banner{position:fixed;z-index:50;right:24px;bottom:24px;display:flex;align-items:flex-end;gap:34px;width:min(820px,calc(100% - 48px));padding:25px 27px;border:1px solid #d8e5f3;border-radius:22px;color:var(--text);background:#fffffff2;box-shadow:0 22px 70px #14215029;backdrop-filter:blur(22px)}.consent-banner[hidden],.consent-modal[hidden],.consent-backdrop[hidden]{display:none}.consent-copy{max-width:470px}.consent-kicker{margin:0 0 7px;color:var(--blue);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.consent-banner h2,.consent-modal h2{margin:0 0 8px;font-size:27px}.consent-banner p:not(.consent-kicker),.consent-modal-intro{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.consent-copy>a{display:inline-block;margin-top:11px;color:var(--blue);font-size:12px;font-weight:700}.consent-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:275px}.consent-button{padding:11px 14px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:750;white-space:nowrap;transition:transform .2s,box-shadow .2s}.consent-button-primary{border:1px solid var(--blue);color:#fff;background:var(--blue);box-shadow:0 8px 15px #1f70e633}.consent-button-outline{border:1px solid #b9cbe2;color:var(--navy);background:#fff}.consent-button-quiet{border:1px solid var(--navy);color:var(--navy);background:#fff}
 .consent-button-ghost{border:1px solid transparent;color:#53617c;background:transparent}.consent-button:hover{transform:translateY(-1px)}.consent-backdrop{position:fixed;z-index:49;inset:0;background:#1421504d;backdrop-filter:blur(4px)}.consent-modal{position:fixed;z-index:51;top:50%;left:50%;width:min(540px,calc(100% - 36px));padding:29px;border:1px solid #d8e5f3;border-radius:25px;color:var(--text);background:#fff;box-shadow:0 30px 90px #14215040;transform:translate(-50%,-50%)}.consent-modal-head{display:flex;justify-content:space-between;gap:18px}.consent-close{width:32px;height:32px;border:0;border-radius:50%;color:var(--muted);background:#f0f5fb;cursor:pointer;font-size:25px;line-height:1}.consent-modal-intro{margin:14px 0 22px}.consent-option{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-top:1px solid var(--line)}.consent-option div{display:grid;gap:3px}.consent-option strong{font-size:14px}.consent-option span{color:var(--muted);font-size:12px;line-height:1.4}.consent-always{color:#198f8b!important;font-size:11px!important;font-weight:800;white-space:nowrap}.consent-option-toggle{cursor:pointer}.consent-option-toggle input{position:absolute;opacity:0}.consent-switch{position:relative;flex:0 0 42px;width:42px;height:24px;border-radius:99px;background:#cad7e6}.consent-switch:after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #1421502e;transition:.2s}.consent-option-toggle input:checked~.consent-switch{background:var(--teal)}.consent-option-toggle input:checked~.consent-switch:after{transform:translateX(18px)}.consent-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}body.consent-open{overflow:hidden}@media(max-width:700px){.consent-banner{right:12px;bottom:12px;display:block;width:calc(100% - 24px);padding:21px}.consent-actions{justify-content:stretch;min-width:0;margin-top:18px}.consent-button{flex:1}.consent-banner h2,.consent-modal h2{font-size:24px}.consent-modal{padding:23px}.consent-modal-actions{justify-content:stretch}.consent-modal-actions .consent-button{flex:1}}
 .legal-page{background:var(--canvas)}.legal-main{padding:170px 0 110px;min-height:calc(100vh - 170px)}.legal-content{max-width:780px}.legal-content h1{font-size:clamp(48px,6vw,72px);margin-bottom:22px}.legal-content h2{margin:46px 0 12px;font-size:28px}.legal-content p{color:var(--muted);font-size:15px;line-height:1.8}.legal-content a{color:var(--blue);font-weight:700}.legal-lead{max-width:650px;font-size:18px!important}.legal-page footer{padding-top:25px}.legal-page .footer-bottom a{color:#b9c6dc;font-size:10px}
@@ -253,7 +249,7 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
   .footer-main{flex-direction:column;padding-bottom:45px}
   .footer-links{flex-wrap:wrap;gap:30px 36px}
   .footer-bottom{gap:10px;flex-direction:column}
-  .stores a,.stores button{min-width:0;flex:1}
+  .stores a,.stores .store-badge{min-width:0;flex:1}
   /* The hero form has to clear the fold on a phone, in the pinned layout and in
      the plain stacked fallback alike. */
   .waitlist{margin-top:14px;gap:8px;padding:14px}
@@ -271,18 +267,9 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
 /* ============================================================
    One stage. A camera, not a slideshow.
 
-   The copy is a filmstrip that physically scrolls: slot by slot,
-   translateY on a tall strip, so the view moves rather than
-   dissolving in place. The phone holds a second filmstrip of ten
-   real app captures doing the same thing.
-
-   Between 22% and 34% the camera pushes IN: .world scales up and
-   .rig slides from the right to dead centre, so the phone's screen
-   grows past the frame and you are inside the app. Fisy drops out
-   of shot as it pushes in, then RISES UP in the foreground at 36%
-   and stays while the app screens play. The callouts fly outward
-   from behind the phone. At 64% the camera pulls back out and the
-   phone reassembles on the right for the three paths.
+   The copy and the eleven phone screens move on the same timeline.
+   Keep the bezel and screen dimensions fixed throughout the zoom.
+   Only the outer camera moves, so the app never reflows mid-scroll.
 
    Fisy and the callouts sit outside .world on purpose, so the zoom
    never inflates them.
@@ -291,18 +278,33 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
    no gesture is intercepted.
    ============================================================ */
 
-/* Slot 1 held the tall waitlist form and needed the dwell; it is a short button
-   card now, so slot 2 arrives sooner. That is the only readable stretch cs2 gets:
-   lf-copy-fade takes .copy to opacity 0 at 20.43% for the camera dive. */
 @keyframes lf-copy{0.00%,2.40%{translate:0 0}3.00%,70.11%{translate:0 calc(-100% / 6)}72.04%,78.92%{translate:0 calc(-200% / 6)}79.57%,85.38%{translate:0 calc(-300% / 6)}86.02%,91.83%{translate:0 calc(-400% / 6)}92.47%,100.00%{translate:0 calc(-500% / 6)}}
-@keyframes lf-copy-fade{0.0%,13.98%{opacity:1}20.43%,67.74%{opacity:0}74.19%,100.0%{opacity:1}}
-@keyframes lf-shots{0.00%,20.00%{translate:0 0}20.43%,26.66%{translate:0 calc(-100% / 11)}26.88%,33.11%{translate:0 calc(-200% / 11)}33.33%,40.64%{translate:0 calc(-300% / 11)}40.86%,47.09%{translate:0 calc(-400% / 11)}47.31%,53.55%{translate:0 calc(-500% / 11)}53.76%,71.61%{translate:0 calc(-600% / 11)}72.04%,79.35%{translate:0 calc(-700% / 11)}79.57%,85.80%{translate:0 calc(-800% / 11)}86.02%,92.25%{translate:0 calc(-900% / 11)}92.47%,100.00%{translate:0 calc(-1000% / 11)}}
+/* Each change spans 3% of the scroll travel. Hold each full screen
+   between changes, including at the navigation landing positions. */
+@keyframes lf-shots{
+  0%,20%    {translate:0 0}
+  23%,26%   {translate:0 calc(-100% / 11)}
+  29%,32%   {translate:0 calc(-200% / 11)}
+  35%,39%   {translate:0 calc(-300% / 11)}
+  42%,46%   {translate:0 calc(-400% / 11)}
+  49%,52%   {translate:0 calc(-500% / 11)}
+  55%,69%   {translate:0 calc(-600% / 11)}
+  72%,77%   {translate:0 calc(-700% / 11)}
+  80%,83.5% {translate:0 calc(-800% / 11)}
+  86.5%,90% {translate:0 calc(-900% / 11)}
+  93%,100%  {translate:0 calc(-1000% / 11)}
+}
 
-/* the camera */
-@keyframes lf-dolly-m{0.0%,7.53%{translate:0 0;scale:1}20.43%,63.44%{translate:0 -31.5svh;scale:1.58}72.04%,100%{translate:0 0;scale:1}}
+/* Centre the phone below the header while the copy is faded out. */
+@keyframes lf-dolly-m{
+  0%,14%,72%,100%{translate:0 0;scale:1}
+  23%,63.44%{
+    translate:0 calc((100svh - var(--header-space)) / 2 - var(--copy-h) - var(--stage-gap) - 50%);
+    scale:var(--phone-zoom)
+  }
+}
 @keyframes lf-dolly{0.0%,7.53%{scale:1}20.43%,63.44%{scale:1.24}72.04%,100.0%{scale:1}}
 @keyframes lf-rig{0.0%,7.53%{translate:0 0}20.43%,63.44%{translate:-26% 0}72.04%,100.0%{translate:0 0}}
-@keyframes lf-frame{0.0%,7.53%{border-radius:44px;border-width:10px}20.43%,63.44%{border-radius:36px;border-width:7px}72.04%,100.0%{border-radius:44px;border-width:10px}}
 @keyframes lf-orbit-out{0.0%,7.53%{opacity:1;scale:.95;rotate:0deg}18.28%,65.59%{opacity:0;scale:1.4;rotate:22deg}76.34%,100.0%{opacity:1;scale:1.05;rotate:36deg}}
 
 /* Fisy: beside the phone, down as the camera enters, up in the foreground */
@@ -316,20 +318,13 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
 
 @keyframes lf-out-l{0%{opacity:0;visibility:hidden;transform:translate(-50%,0) scale(.86)}26%,74%{opacity:1;visibility:visible;transform:translate(calc(-50% - 25vw),0) scale(1)}100%{opacity:0;visibility:hidden;transform:translate(calc(-50% - 29vw),0) scale(.94)}}
 
-@keyframes lf-cta{0%,4.3%{opacity:0;visibility:hidden;translate:0 16px}7.53%,13.98%{opacity:1;visibility:visible;translate:0 0}20.43%,100%{opacity:0;visibility:hidden;translate:0 16px}}
-@keyframes lf-ink{0.0%,13.98%{color:var(--blue)}20.43%,67.74%{color:#86d9d5}74.19%,89.25%{color:var(--blue)}94.62%,100.0%{color:#86d9d5}}
-@keyframes lf-b1{0.0%,16.08%{opacity:1}18.28%,100.0%{opacity:0}}
-@keyframes lf-b2{0.0%,16.08%{opacity:0}18.28%,69.84%{opacity:1}72.04%,100.0%{opacity:0}}
-@keyframes lf-b3{0.0%,69.84%{opacity:0}72.04%,92.42%{opacity:1}94.62%,100.0%{opacity:0}}
-@keyframes lf-b4{0.0%,92.42%{opacity:0}94.62%,100.0%{opacity:1}}
+@keyframes lf-cta{0%,4.3%{visibility:hidden;translate:0 16px}7.53%,13.98%{visibility:visible;translate:0 0}17%,100%{visibility:hidden;translate:0 16px}}
 @keyframes lf-glow-a{0%{transform:translate(0,0) scale(1);opacity:.7}50%{transform:translate(-60px,44px) scale(1.24);opacity:1}100%{transform:translate(34px,-34px) scale(1.06);opacity:.75}}
 
 @keyframes lf-glow-b{0%{transform:translate(0,0) scale(1);opacity:.6}50%{transform:translate(50px,-38px) scale(1.3);opacity:.95}100%{transform:translate(-28px,30px) scale(1.1);opacity:.7}}
 
 
-@keyframes lf-rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 
-@keyframes lf-pop{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
 
 @keyframes lf-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
@@ -343,25 +338,20 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
 
   @supports (animation-timeline:view()){
     .site-header::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--teal));animation:lf-draw linear both;animation-timeline:scroll(root block)}
-    .faq-head>*,.faq-list details,.get-strip>div,.get-strip .stores,.footer-links>div{animation:lf-rise var(--ease) both;animation-timeline:view();animation-range:entry 6% entry 58%}
-    .faq-head>*:nth-child(2),.faq-list details:nth-child(2),.footer-links>div:nth-child(2){animation-range:entry 11% entry 63%}
-    .faq-head>*:nth-child(3),.faq-list details:nth-child(3),.footer-links>div:nth-child(3){animation-range:entry 16% entry 68%}
-    .faq-head>*:nth-child(4),.faq-list details:nth-child(4){animation-range:entry 21% entry 73%}
-    .get-strip .stores a,.get-strip .stores button{animation:lf-pop var(--ease) both;animation-timeline:view();animation-range:entry 22% entry 72%}
-    .get-strip .stores button:nth-child(2){animation-range:entry 28% entry 78%}
   }
 
   /* The first act now holds the waitlist form, which needs more vertical room
      than a short phone has. Narrow screens below 760px tall drop to the plain
      stacked layout instead, where the form simply flows. script.js mirrors
      this in pinned(). */
-  @media (min-height:560px) and ((min-width:951px) or (min-height:760px)){
-    @supports (animation-timeline:view()){
+  @media (min-width:951px) and (min-height:560px), (min-height:760px){
+    @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%) and (view-timeline-name:--story){
       .story{height:var(--travel)}
       .stage{position:sticky;top:0;height:100svh;padding:88px 0 60px;display:grid;align-content:center}
       .copy{overflow:clip}
 
       @media (min-width:951px){
+        .device{box-sizing:content-box;height:calc(min(590px,64svh) - 20px)}
         .copy{overflow:clip;height:min(680px,80svh)}
       }
       /* Each slot gets exactly 1/6 of .copy. On a short window that share drops
@@ -383,27 +373,43 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
       .cs6 .eyebrow{color:#86d9d5}.cs6 .stage-lead{color:#b8cae5}
       .cs6 .text-link{color:#86d9d5}
 
-      .copy,.copy-strip,.shot-strip,.world,.rig,.device,.fisy,.stage-cta,
-      .stage-cta .text-link,.bg,.glow-a,.glow-b,.orbit-a,.orbit-b,
+      .copy-strip,.shot-strip,.world,.rig,.fisy,.stage-cta,
+      .glow-a,.glow-b,.orbit-a,.orbit-b,
       .bubble-a,.bubble-b,.float-left,.float-right{
         animation-timeline:--story;animation-fill-mode:both;
         animation-timing-function:var(--ease);animation-range:contain 0% contain 100%}
 
       .copy-strip{animation-name:lf-copy}
-      .copy{animation-name:lf-copy-fade}
+      /* Only movement follows the scroll timeline. Colour transitions
+         finish on the clock, with an opaque base below every layer. */
+      .bg,.copy{transition:opacity .18s ease-out}
+      .story[data-scene="demo"] .b2,
+      .story[data-scene="courses"] .b3,
+      .story[data-scene="launch"] .b4{opacity:1}
+      .story[data-scene="demo"] .copy{opacity:0;pointer-events:none}
+      /* If scripts are blocked, switch scenes without intermediate grey frames. */
+      .story:not([data-scene]) :is(.copy,.b2,.b3,.b4){
+        animation-timeline:--story;animation-range:contain 0% contain 100%;
+        animation-fill-mode:both;animation-timing-function:steps(1,end)
+      }
+      .story:not([data-scene]) .copy{animation-name:lf-copy-fallback}
+      .story:not([data-scene]) .b2{animation-name:lf-demo}
+      .story:not([data-scene]) .b3{animation-name:lf-courses}
+      .story:not([data-scene]) .b4{animation-name:lf-launch}
+      @keyframes lf-copy-fallback{0%{opacity:1}17%{opacity:0}71%,100%{opacity:1}}
+      @keyframes lf-demo{0%{opacity:0}17%,100%{opacity:1}}
+      @keyframes lf-courses{0%{opacity:0}71%,100%{opacity:1}}
+      @keyframes lf-launch{0%{opacity:0}92%,100%{opacity:1}}
       .shot-strip{animation-name:lf-shots}
       .world{animation-name:lf-dolly;will-change:scale}
       .rig{animation-name:lf-rig;will-change:translate}
       @media (max-width:950px){.rig{animation-name:none;translate:0}}
-      .device{animation-name:lf-frame}
       .fisy{animation-name:lf-fisy;will-change:transform}
       .orbit-a,.orbit-b{animation-name:lf-orbit-out}
       .orbit-b{animation-delay:0s;scale:.8}
       .glow-a{animation-name:lf-glow-a}
       .glow-b{animation-name:lf-glow-b}
-      .b1{animation-name:lf-b1}.b2{animation-name:lf-b2}.b3{animation-name:lf-b3}.b4{animation-name:lf-b4}
       .stage-cta{animation-name:lf-cta}
-      .stage-cta .text-link{animation-name:lf-ink}
 
       /* callouts fly out from behind the phone while you are inside */
       .bubble-a,.bubble-b,.float-left,.float-right{display:block;left:50%}
@@ -413,23 +419,26 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
       .float-right{top:34%;animation-name:lf-out-l;animation-range:contain 50.54% contain 62.37%}
 
       @media (max-width:950px){
-        /* height:auto + aspect-ratio is not a definite height, so the
-           percentage-sized filmstrip collapsed and every frame stacked at
-           natural size. Size it from aspect-ratio instead. */
-        .viewport{height:auto;aspect-ratio:var(--shot-ar);border-radius:26px}
-        .shot-strip{height:auto}
-        .shot{height:auto;aspect-ratio:var(--shot-ar)}
-        /* Portrait phones: copy on top, the device below it running off the
-           bottom edge. Sizing the device from its HEIGHT made it 134px wide on
-           a 402px screen, because aspect-ratio derives width from height. */
-        .stage{padding:80px 0 0;align-content:start}
-        .stage-inner{grid-template-columns:1fr;gap:12px;align-content:start;justify-items:center}
-        .copy{order:0;width:100%;height:clamp(430px,68svh,570px);overflow:clip}
-        .world{order:1;width:100%;display:grid;justify-items:center}
-        .stage{--dev-w:min(62vw,290px)}
-        .device{width:var(--dev-w);height:auto;aspect-ratio:390/844;border-width:7px;border-radius:32px}
-        .world{transform-origin:top center}
-        .viewport{border-radius:30px}
+        /* Size the screen from the available height at maximum zoom.
+           The border is outside the 390:844 app capture. */
+        .stage{
+          --header-space:80px;
+          --stage-gap:12px;
+          --copy-h:clamp(430px,68svh,570px);
+          --phone-zoom:1.16;
+          --screen-h:min(calc((min(62vw,290px) - 14px) * 844 / 390),
+                         calc((100svh - var(--header-space) - 32px) / var(--phone-zoom) - 14px));
+          padding:var(--header-space) 0 0;
+          align-content:start;
+        }
+        .stage-inner{grid-template-columns:1fr;gap:var(--stage-gap);margin-block:0;align-content:start;justify-items:center}
+        .copy{order:0;width:100%;height:var(--copy-h);overflow:clip}
+        .world{order:1;width:100%;display:grid;justify-items:center;transform-origin:center}
+        .device{
+          box-sizing:content-box;width:auto;height:var(--screen-h);
+          aspect-ratio:var(--shot-ar);border-width:7px;border-radius:32px;
+        }
+        .viewport{border-radius:25px}
         .slot{text-align:center;justify-items:center;align-content:center}
         .slot h1,.slot h2{margin-bottom:8px;font-size:clamp(23px,5.9vw,29px);max-width:15ch;line-height:1.08}
         .stage-lead{font-size:13px;line-height:1.5;max-width:30ch;margin-inline:auto}
@@ -438,9 +447,8 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
         .slot .waitlist{margin-inline:auto;text-align:left}
         .slot .eyebrow{margin-bottom:9px}
         .slot .stores{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-        .slot .stores button{min-width:0;flex:1 1 150px;max-width:220px;padding:10px 12px}
+        .slot .stores .store-badge{min-width:0;flex:1 1 150px;max-width:220px;padding:10px 12px}
         .slot .stores span{font-size:12px}
-        .slot .store-note{display:none}
         .slot .trust-row,.slot .perk-list{display:none}
         .slot .hero-actions{justify-content:center;margin-top:14px}
         .slot .badge{margin-top:12px}
@@ -450,10 +458,9 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
     }
   }
 
-  @supports not (animation-timeline:view()){
-    .js-reveal .slot,.js-reveal .world,.js-reveal .faq-head>*,.js-reveal .faq-list details,.js-reveal .get-strip>div{opacity:0;translate:0 26px;transition:opacity .75s cubic-bezier(.22,.7,.3,1),translate .75s cubic-bezier(.22,.7,.3,1)}
-    .js-reveal .in{opacity:1;translate:0 0}
-  }
+  /* Reading and action areas stay opaque even when scrolling stops mid-entry. */
+  .enter-view{animation:lf-enter .35s ease-out}
+  @keyframes lf-enter{from{transform:translateY(12px)}to{transform:none}}
 }
 
 
@@ -651,3 +658,10 @@ footer{padding:67px 0 24px;color:#b9c6dc;background:var(--navy)}
   .tech-card,.tech-lead{transition:none}
   .tech-card:hover,.tech-lead:hover{transform:none}
 }
+
+.consent-banner,.consent-modal{max-height:calc(100svh - 48px);overflow:auto}
+.consent-modal-actions{flex-wrap:wrap}
+.consent-button-quiet{background:var(--blue);border-color:var(--blue);color:white}
+.consent-option-toggle input:focus-visible + .consent-switch{outline:3px solid var(--blue);outline-offset:4px}
+.legal-content h2[id]{scroll-margin-top:100px}
+.aff-section .legal-lead a,.aff-section .aff-gate-note a{text-decoration:underline;text-underline-offset:3px}
