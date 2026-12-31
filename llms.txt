@@ -95,4 +95,6 @@ These are the only official Lingofisy profiles:
 
 ## Contact
 
-webmaster@lingofisy.com
+- General enquiries: info@lingofisy.com
+- Legal and privacy: legal@lingofisy.com
+- Technical website issues: webmaster@lingofisy.com
